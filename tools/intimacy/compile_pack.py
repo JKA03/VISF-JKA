@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-compile_pack.py — Compile paired Blender .glb animations into GTA 6 .panim binary packs
+compile_pack.py — Compile paired Blender .glb animations into the game .panim binary packs
 for the bbc-mods `intimacy` Runtime Skeleton Pose Driver.
 
 Binary format (.panim, little-endian, version 1):
@@ -432,7 +432,7 @@ def self_test():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Compile Blender .glb paired animations to GTA 6 .panim packs")
+    ap = argparse.ArgumentParser(description="Compile Blender .glb paired animations to the Xbox title .panim packs")
     ap.add_argument("--glb", help="Input paired .glb animation file")
     ap.add_argument("--out", help="Output .panim file path")
     ap.add_argument("--fps", type=float, default=30.0)

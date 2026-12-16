@@ -1,5 +1,5 @@
 {
-  "gta6_core_bones": [
+  "target_core_bones": [
     "SKEL_ROOT",
     "SKEL_Pelvis",
     "SKEL_Spine_Root",
@@ -27,7 +27,7 @@
     "SKEL_R_Foot",
     "SKEL_R_Toe0"
   ],
-  "skyrim_xp32_to_gta6": {
+  "skyrim_xp32_to_target": {
     "NPC Root [Root]": "SKEL_ROOT",
     "NPC Pelvis [Pelv]": "SKEL_Pelvis",
     "NPC Spine [Spn0]": "SKEL_Spine0",
@@ -52,7 +52,7 @@
     "NPC R Foot [Rft ]": "SKEL_R_Foot",
     "NPC R Toe0 [RToe]": "SKEL_R_Toe0"
   },
-  "sims4_to_gta6": {
+  "sims4_to_target": {
     "b__ROOT__": "SKEL_ROOT",
     "b__Pelvis__": "SKEL_Pelvis",
     "b__Spine0__": "SKEL_Spine0",
@@ -77,7 +77,7 @@
     "b__R_Foot__": "SKEL_R_Foot",
     "b__R_Toe__": "SKEL_R_Toe0"
   },
-  "mixamo_to_gta6": {
+  "mixamo_to_target": {
     "mixamorig:Hips": "SKEL_Pelvis",
     "mixamorig:Spine": "SKEL_Spine0",
     "mixamorig:Spine1": "SKEL_Spine1",

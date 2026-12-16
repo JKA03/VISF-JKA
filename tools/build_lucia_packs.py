@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_lucia_packs.py — Compile female-oriented VISF `.panim` packs for Lucia from
-the local OStim Standalone archive (`C:\Games\gta 6\downloads\skyrim-packs\`):
+the local OStim Standalone archive (`C:\Games\XboxTitle\downloads\skyrim-packs\`):
   - `lucia_pleasure_bed`       (anchor_type="bed",   14 stages: kiss, breast/nipple play, fingering, clit, cunnilingus, facesitting, cowgirl, carry)
   - `lucia_femdom_riding`      (anchor_type="bed",   12 stages: facesitting, mutual 69, femdom cowgirl, Amazon)
   - `lucia_furniture_pleasure` (anchor_type="couch",  8 stages: seated cunnilingus, lap kiss, dominant & romantic couch riding)
@@ -27,9 +27,9 @@ sys.path.insert(0, INTIMACY_TOOLS)
 import hkx_to_panim as H2P
 from compile_pack import write_panim
 
-SKYRIM_PACKS = r"C:\Games\gta 6\downloads\skyrim-packs"
+SKYRIM_PACKS = r"C:\Games\XboxTitle\downloads\skyrim-packs"
 EXTRACTED_DIR = os.path.join(SKYRIM_PACKS, "_extracted")
-SKYRIM_RIGS_DIR = r"C:\Games\gta 6\tools\intimacy\rigs\skyrim"
+SKYRIM_RIGS_DIR = r"C:\Games\XboxTitle\tools\intimacy\rigs\skyrim"
 
 
 class MultiSourceHkxProvider:
@@ -109,12 +109,12 @@ def refine_lucia_alignment(
     - Always enforces shared floor clearance (never breaks relative contact).
     """
     sframes = sorted(set(int(round(i * (fc - 1) / 11.0)) for i in range(12))) if fc > 1 else [0]
-    fk0 = [H2P.eval_gta6_fk_frame(actor0, gta_mr1, fi) for fi in sframes]
-    fk1 = [H2P.eval_gta6_fk_frame(actor1, gta_fr1, fi) for fi in sframes]
+    fk0 = [H2P.eval_target_fk_frame(actor0, gta_mr1, fi) for fi in sframes]
+    fk1 = [H2P.eval_target_fk_frame(actor1, gta_fr1, fi) for fi in sframes]
     sb = ("SKEL_L_Foot", "SKEL_R_Foot", "SKEL_L_Toe0", "SKEL_R_Toe0", "SKEL_L_Calf", "SKEL_R_Calf", "SKEL_Pelvis", "SKEL_Spine2")
     m_min_z = min(f0[b][0][2] for f0 in fk0 for b in sb if b in f0)
     f_min_z = min(f1[b][0][2] for f1 in fk1 for b in sb if b in f1)
-    floor_tgt = H2P.GTA6_FLOOR_Z + 0.015
+    floor_tgt = H2P.TARGET_FLOOR_Z + 0.015
 
     if mode == "preserve":
         dz = round(floor_tgt - min(m_min_z, f_min_z), 4)
@@ -178,8 +178,8 @@ def refine_lucia_alignment(
             off1[1] -= _clamp(dy, -0.20, 0.20)
             off1[2] -= _clamp(dz, -0.16, 0.16)
         lowest = min(m_min_z + off0[2], f_min_z + off1[2])
-        if lowest < H2P.GTA6_FLOOR_Z - 0.02:
-            lift = (H2P.GTA6_FLOOR_Z + 0.01) - lowest
+        if lowest < H2P.TARGET_FLOOR_Z - 0.02:
+            lift = (H2P.TARGET_FLOOR_Z + 0.01) - lowest
             off0[2] += lift
             off1[2] += lift
         # Compute mean residual errors
@@ -258,8 +258,8 @@ def refine_lucia_alignment(
 
     # Shared floor safety pass (lifts both actors equally so relative contact changes by 0.0 mm)
     lowest = min(m_min_z + off0[2], f_min_z + off1[2])
-    if lowest < H2P.GTA6_FLOOR_Z - 0.02:
-        lift = (H2P.GTA6_FLOOR_Z + 0.01) - lowest
+    if lowest < H2P.TARGET_FLOOR_Z - 0.02:
+        lift = (H2P.TARGET_FLOOR_Z + 0.01) - lowest
         off0[2] += lift
         off1[2] += lift
 
@@ -339,12 +339,12 @@ def build_pack(
             sf = [0, fc // 2, max(0, fc - 1)]
             sb = ("SKEL_L_Foot", "SKEL_R_Foot", "SKEL_L_Toe0", "SKEL_R_Toe0", "SKEL_L_Calf", "SKEL_R_Calf", "SKEL_Pelvis")
             mz = min(
-                H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)[b][0][2]
-                for fi in sf for b in sb if b in H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)
+                H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)[b][0][2]
+                for fi in sf for b in sb if b in H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)
             )
             fz = min(
-                H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)[b][0][2]
-                for fi in sf for b in sb if b in H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)
+                H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)[b][0][2]
+                for fi in sf for b in sb if b in H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)
             )
             gmode = "actor0" if mz <= fz else "actor1"
 
@@ -365,8 +365,8 @@ def build_pack(
             # Center midpoint of both actors' pelvises onto `(0.0, 0.0)` so nobody drifts off the mattress edge
             cx = cy = 0.0
             for fi in sframes:
-                f0b = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)
-                f1b = H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)
+                f0b = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)
+                f1b = H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)
                 cx += 0.5 * ((f0b["SKEL_Pelvis"][0][0] + off0[0]) + (f1b["SKEL_Pelvis"][0][0] + off1[0]))
                 cy += 0.5 * ((f0b["SKEL_Pelvis"][0][1] + off0[1]) + (f1b["SKEL_Pelvis"][0][1] + off1[1]))
             cx /= len(sframes)
@@ -383,10 +383,10 @@ def build_pack(
             sx = sy = sz = 0.0
             for fi in sframes:
                 if seat_actor == 1:
-                    p = H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)["SKEL_Pelvis"][0]
+                    p = H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)["SKEL_Pelvis"][0]
                     sx += p[0] + off1[0]; sy += p[1] + off1[1]; sz += p[2] + off1[2]
                 else:
-                    p = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)["SKEL_Pelvis"][0]
+                    p = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)["SKEL_Pelvis"][0]
                     sx += p[0] + off0[0]; sy += p[1] + off0[1]; sz += p[2] + off0[2]
             n = float(len(sframes))
             dx_c = 0.0 - (sx / n)
@@ -395,13 +395,13 @@ def build_pack(
             dz_want = -0.26 - (sz / n)
             sb_c = ("SKEL_L_Foot", "SKEL_R_Foot", "SKEL_L_Toe0", "SKEL_R_Toe0", "SKEL_L_Calf", "SKEL_R_Calf", "SKEL_Pelvis")
             cur_min_z = min(
-                min(H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)[b][0][2] + off0[2] for b in sb_c)
+                min(H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)[b][0][2] + off0[2] for b in sb_c)
                 for fi in sframes
             )
             cur_min_z = min(
                 cur_min_z,
                 min(
-                    min(H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)[b][0][2] + off1[2] for b in sb_c)
+                    min(H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)[b][0][2] + off1[2] for b in sb_c)
                     for fi in sframes
                 ),
             )
@@ -414,7 +414,7 @@ def build_pack(
             # Center Lucia's mean pelvis X to `0.0` so she sits/leans squarely centered on the table/counter
             fx_sum = 0.0
             for fi in sframes:
-                fx_sum += H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)["SKEL_Pelvis"][0][0] + off1[0]
+                fx_sum += H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)["SKEL_Pelvis"][0][0] + off1[0]
             dx_t = -(fx_sum / len(sframes))
             off0[0] = round(off0[0] + dx_t, 4)
             off1[0] = round(off1[0] + dx_t, 4)
@@ -423,7 +423,7 @@ def build_pack(
             # Center Lucia's mean pelvis X to `0.0` and press closest body part flush to wall plane `maxY = +0.08 m`
             fx_sum = 0.0
             for fi in sframes:
-                fx_sum += H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)["SKEL_Pelvis"][0][0] + off1[0]
+                fx_sum += H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)["SKEL_Pelvis"][0][0] + off1[0]
             dx_w = -(fx_sum / len(sframes))
             off0[0] = round(off0[0] + dx_w, 4)
             off1[0] = round(off1[0] + dx_w, 4)
@@ -431,8 +431,8 @@ def build_pack(
             wall_bones = ("SKEL_Head", "SKEL_Spine3", "SKEL_Pelvis", "SKEL_L_Hand", "SKEL_R_Hand")
             max_y = -1e9
             for fi in (0, fc // 4, fc // 2, (3 * fc) // 4):
-                f0w = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)
-                f1w = H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)
+                f0w = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)
+                f1w = H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)
                 for bn in wall_bones:
                     if bn in f0w:
                         max_y = max(max_y, f0w[bn][0][1] + off0[1])
@@ -489,8 +489,8 @@ def main():
 
     sky_male = H2P.load_skyrim_skeleton(os.path.join(SKYRIM_RIGS_DIR, "skeleton.hkx"))
     sky_female = H2P.load_skyrim_skeleton(os.path.join(SKYRIM_RIGS_DIR, "skeleton_female.hkx"))
-    gta_mr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "gta6_mr1_bind.json"), "r", encoding="utf-8"))
-    gta_fr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "gta6_fr1_bind.json"), "r", encoding="utf-8"))
+    gta_mr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "target_mr1_bind.json"), "r", encoding="utf-8"))
+    gta_fr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "target_fr1_bind.json"), "r", encoding="utf-8"))
 
     anub_zip = glob.glob(os.path.join(SKYRIM_PACKS, "Anub*.zip"))[0]
     nck30_zip = glob.glob(os.path.join(SKYRIM_PACKS, "NCK30*.zip"))[0]

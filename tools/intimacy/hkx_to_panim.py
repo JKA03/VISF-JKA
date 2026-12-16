@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-hkx_to_panim.py — Direct Skyrim SE (Havok hk_2010.2.0-r1) + OStim Standalone -> GTA 6 .panim converter.
+hkx_to_panim.py — Direct Skyrim SE (Havok hk_2010.2.0-r1) + OStim Standalone -> the Xbox title .panim converter.
 
 Decodes Havok `hkaSkeleton` (XPMSSE `skeleton.hkx` / `skeleton_female.hkx`) and
 `hkaSplineCompressedAnimation` (B-spline 8/16-bit scalars + THREECOMP40/48/POLAR32/UNCOMPRESSED
-quaternions) directly in pure Python, retargets world-space bind-pose deltas onto GTA 6's exact
+quaternions) directly in pure Python, retargets world-space bind-pose deltas onto the game's exact
 `mr1` (male/Jason) and `fr1` (female/Mandy) `crSkeletonData` bind poses extracted from `packs.rpf`,
 and writes drop-in `.panim` v1 packs + `pack.json` manifests for `bbc-mods/mods/intimacy`.
 """
@@ -22,12 +22,12 @@ from compile_pack import joaat32, write_panim
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RIGS_DIR = os.path.join(SCRIPT_DIR, "rigs")
-# Proportional scale matching GTA 6 mr1/fr1 body heights (1.61m / 1.52m) vs Skyrim skeleton (120.3 u)
+# Proportional scale matching the Xbox title mr1/fr1 body heights (1.61m / 1.52m) vs Skyrim skeleton (120.3 u)
 SKYRIM_SCALE = 0.0131
-GTA6_FLOOR_Z = -0.965          # Floor Z in GTA 6 CPed skeleton local space (SKEL_L_Toe0 ~ -0.966 m)
+TARGET_FLOOR_Z = -0.965          # Floor Z in the game CPed skeleton local space (SKEL_L_Toe0 ~ -0.966 m)
 
-# Exact 180-degree rotation around Z: maps Skyrim (-X=Left, +Y=Front, +Z=Up) -> GTA 6 (+X=Left, -Y=Front, +Z=Up)
-Q_SKYRIM_TO_GTA6 = (0.0, 0.0, 1.0, 0.0)
+# Exact 180-degree rotation around Z: maps Skyrim (-X=Left, +Y=Front, +Z=Up) -> the Xbox title (+X=Left, -Y=Front, +Z=Up)
+Q_SKYRIM_TO_target = (0.0, 0.0, 1.0, 0.0)
 
 # Exact MH_C_PenisBase..Tip bind transforms extracted from core_restofworld.rpf @ 0xb23010
 PENIS_BIND = [
@@ -626,13 +626,13 @@ def decode_hkx_animation(data: bytes):
 
 
 # ---------------------------------------------------------------------------
-# Skyrim XPMSSE -> GTA 6 (mr1/fr1) Exact World-Space Retargeting
+# Skyrim XPMSSE -> the Xbox title (mr1/fr1) Exact World-Space Retargeting
 # ---------------------------------------------------------------------------
 
-# Each entry: GTA 6 SKEL_* bone -> either a single Skyrim bone name,
+# Each entry: the Xbox title SKEL_* bone -> either a single Skyrim bone name,
 # or a tuple (sky_bone_a, sky_bone_b, blend_t) for smoothly distributing Skyrim's
-# 3-bone spine / 1-bone neck across GTA 6's 7-bone spine / 3-bone neck.
-GTA6_TO_SKYRIM_MAP = {
+# 3-bone spine / 1-bone neck across the game's 7-bone spine / 3-bone neck.
+target_TO_SKYRIM_MAP = {
     "SKEL_ROOT": "NPC COM [COM ]",
     "SKEL_Pelvis": "NPC Pelvis [Pelv]",
     "SKEL_Spine_Root": ("NPC COM [COM ]", "NPC Spine [Spn0]", 0.5),
@@ -667,25 +667,25 @@ GTA6_TO_SKYRIM_MAP = {
 
 # Add all 30 animated finger joints with exact anatomical correspondence:
 # - Thumb (Finger0): 3 segments (00, 01, 02) map 1:1 to Skyrim Finger00, 01, 02.
-# - Index/Middle/Ring/Pinky (Finger1..4): GTA 6 `*0` is the palm METACARPAL (must stay at bind pose!),
+# - Index/Middle/Ring/Pinky (Finger1..4): the Xbox title `*0` is the palm METACARPAL (must stay at bind pose!),
 #   while `*1`, `*2`, `*3` are proximal/middle/distal phalanges matching Skyrim `*0`, `*1`, `*2`!
-GTA6_LOCKED_BIND_BONES = set()
+target_LOCKED_BIND_BONES = set()
 for _side in ("L", "R"):
-    GTA6_LOCKED_BIND_BONES.add(f"SKEL_{_side}_Toe10")
-    GTA6_LOCKED_BIND_BONES.add(f"SKEL_{_side}_Toe20")
+    target_LOCKED_BIND_BONES.add(f"SKEL_{_side}_Toe10")
+    target_LOCKED_BIND_BONES.add(f"SKEL_{_side}_Toe20")
     for _seg in range(3):
-        GTA6_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger0{_seg}"] = f"NPC {_side} Finger0{_seg} [{_side}F0{_seg}]"
+        target_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger0{_seg}"] = f"NPC {_side} Finger0{_seg} [{_side}F0{_seg}]"
     for _fi in range(1, 5):
-        GTA6_LOCKED_BIND_BONES.add(f"SKEL_{_side}_Finger{_fi}0")
-        GTA6_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger{_fi}1"] = f"NPC {_side} Finger{_fi}0 [{_side}F{_fi}0]"
-        GTA6_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger{_fi}2"] = f"NPC {_side} Finger{_fi}1 [{_side}F{_fi}1]"
-        GTA6_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger{_fi}3"] = f"NPC {_side} Finger{_fi}2 [{_side}F{_fi}2]"
+        target_LOCKED_BIND_BONES.add(f"SKEL_{_side}_Finger{_fi}0")
+        target_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger{_fi}1"] = f"NPC {_side} Finger{_fi}0 [{_side}F{_fi}0]"
+        target_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger{_fi}2"] = f"NPC {_side} Finger{_fi}1 [{_side}F{_fi}1]"
+        target_TO_SKYRIM_MAP[f"SKEL_{_side}_Finger{_fi}3"] = f"NPC {_side} Finger{_fi}2 [{_side}F{_fi}2]"
 
 
 def compute_rest_pose_corrections(sky_skel: dict, gta_bind: dict) -> dict:
     """
     Computes exact world-space rest-pose alignment quaternions `Q_corr[gname]` so that
-    at Skyrim rest pose, GTA 6's arms, forearms, wrists, palms, fingers, and feet match
+    at Skyrim rest pose, the game's arms, forearms, wrists, palms, fingers, and feet match
     Skyrim's exact anatomical world directions & palm twist (0.0 deg rest-pose error!).
     """
     sbones = sky_skel["bones"]
@@ -694,7 +694,7 @@ def compute_rest_pose_corrections(sky_skel: dict, gta_bind: dict) -> dict:
     def spos(name):
         b = sbones[sidx[name]]
         sx, sy, sz = b["world_pos"]
-        return (-sx * SKYRIM_SCALE, -sy * SKYRIM_SCALE, sz * SKYRIM_SCALE + GTA6_FLOOR_Z)
+        return (-sx * SKYRIM_SCALE, -sy * SKYRIM_SCALE, sz * SKYRIM_SCALE + TARGET_FLOOR_Z)
 
     def gpos(name):
         return tuple(gta_bind[name]["world_pos"])
@@ -788,7 +788,7 @@ def compute_rest_pose_corrections(sky_skel: dict, gta_bind: dict) -> dict:
             make_ortho_basis(v_sub(g_ft, g_clf), (0.0, -1.0, 0.0)),
             make_ortho_basis(v_sub(s_ft, s_clf), (0.0, -1.0, 0.0)),
         )
-        # Both Skyrim and GTA 6 bind poses already have flat soles on the ground facing forward;
+        # Both Skyrim and the Xbox title bind poses already have flat soles on the ground facing forward;
         # matching the raw ankle->toe bone vector would inject a bogus ~12 deg downward tiptoe pitch
         # and ~14 deg outward splay because Skyrim's ankle joint sits higher above the floor.
         corr[f"SKEL_{side}_Foot"] = (0.0, 0.0, 0.0, 1.0)
@@ -819,9 +819,9 @@ def retarget_hkx_to_actor_clip(
         elif ti < len(sbones):
             bone_to_track[ti] = ti
 
-    # Pre-sort GTA 6 mapped + locked-metacarpal bones in parent-before-child order
-    all_gta_names = [g for g in GTA6_TO_SKYRIM_MAP if g in gta_bind] + [
-        g for g in GTA6_LOCKED_BIND_BONES if g in gta_bind
+    # Pre-sort the Xbox title mapped + locked-metacarpal bones in parent-before-child order
+    all_gta_names = [g for g in target_TO_SKYRIM_MAP if g in gta_bind] + [
+        g for g in target_LOCKED_BIND_BONES if g in gta_bind
     ]
     ordered_gta = sorted(all_gta_names, key=lambda g: gta_bind[g]["idx"])
     rest_corr = compute_rest_pose_corrections(sky_skel, gta_bind)
@@ -831,7 +831,7 @@ def retarget_hkx_to_actor_clip(
     root_trans_track = []
 
     com_idx = sname_to_idx["NPC COM [COM ]"]
-    c_q = Q_SKYRIM_TO_GTA6
+    c_q = Q_SKYRIM_TO_target
     c_q_inv = q_conj(c_q)
 
     # For diagnostics on frame 0
@@ -859,28 +859,28 @@ def retarget_hkx_to_actor_clip(
                 rt = q_rot(s_wrot[p], lp)
                 s_wpos[bi] = (s_wpos[p][0] + rt[0], s_wpos[p][1] + rt[1], s_wpos[p][2] + rt[2])
 
-        # 2. Compute world-space rotation delta for every Skyrim bone (mapped into GTA 6 world frame)
+        # 2. Compute world-space rotation delta for every Skyrim bone (mapped into the game world frame)
         def sky_delta_in_gta(sname: str):
             bi = sname_to_idx.get(sname)
             if bi is None:
                 return (0.0, 0.0, 0.0, 1.0)
             # Delta_S_world = R_S_anim * conj(R_S_rest)
             ds = q_mul(s_wrot[bi], q_conj(sbones[bi]["world_rot"]))
-            # Conjugate by C = Rz(180) to move delta rotation into GTA 6 world frame
+            # Conjugate by C = Rz(180) to move delta rotation into the game world frame
             return q_norm(q_mul(q_mul(c_q, ds), c_q_inv))
 
-        # 3. Root position: Skyrim COM world pos -> GTA 6 SKEL_ROOT local pos
+        # 3. Root position: Skyrim COM world pos -> the Xbox title SKEL_ROOT local pos
         sx, sy, sz = s_wpos[com_idx]
         gx = -sx * SKYRIM_SCALE
         gy = -sy * SKYRIM_SCALE
-        gz = sz * SKYRIM_SCALE + GTA6_FLOOR_Z + z_floor_shift
+        gz = sz * SKYRIM_SCALE + TARGET_FLOOR_Z + z_floor_shift
         root_trans_track.append((gx, gy, gz))
 
-        # 4. Compute GTA 6 world & local rotations top-down along GTA 6's exact parent hierarchy
+        # 4. Compute the Xbox title world & local rotations top-down along the game's exact parent hierarchy
         g_wrot = {}
         for gname in ordered_gta:
-            if gname in GTA6_LOCKED_BIND_BONES:
-                # Keep GTA 6 palm metacarpals at their exact bind local rotation relative to SKEL_*_Hand
+            if gname in target_LOCKED_BIND_BONES:
+                # Keep the Xbox title palm metacarpals at their exact bind local rotation relative to SKEL_*_Hand
                 local_q = q_norm(tuple(gta_bind[gname]["local_rot"]))
                 pname = gta_bind[gname]["parent"]
                 parent_w = g_wrot.get(pname, tuple(gta_bind[pname]["world_rot"])) if pname else (0.0, 0.0, 0.0, 1.0)
@@ -888,7 +888,7 @@ def retarget_hkx_to_actor_clip(
                 rot_tracks[gname].append(local_q)
                 continue
 
-            spec = GTA6_TO_SKYRIM_MAP[gname]
+            spec = target_TO_SKYRIM_MAP[gname]
             if isinstance(spec, tuple):
                 d0 = sky_delta_in_gta(spec[0])
                 d1 = sky_delta_in_gta(spec[1])
@@ -919,12 +919,12 @@ def retarget_hkx_to_actor_clip(
                 "head_m": (
                     round(-s_wpos[head_bi][0] * SKYRIM_SCALE, 3),
                     round(-s_wpos[head_bi][1] * SKYRIM_SCALE, 3),
-                    round(s_wpos[head_bi][2] * SKYRIM_SCALE + GTA6_FLOOR_Z + z_floor_shift, 3),
+                    round(s_wpos[head_bi][2] * SKYRIM_SCALE + TARGET_FLOOR_Z + z_floor_shift, 3),
                 ),
                 "lfoot_m": (
                     round(-s_wpos[lf_bi][0] * SKYRIM_SCALE, 3),
                     round(-s_wpos[lf_bi][1] * SKYRIM_SCALE, 3),
-                    round(s_wpos[lf_bi][2] * SKYRIM_SCALE + GTA6_FLOOR_Z + z_floor_shift, 3),
+                    round(s_wpos[lf_bi][2] * SKYRIM_SCALE + TARGET_FLOOR_Z + z_floor_shift, 3),
                 ),
             }
 
@@ -952,7 +952,7 @@ def retarget_hkx_to_actor_clip(
     }
 
 
-def eval_gta6_fk_frame(actor_dict: dict, gta_bind: dict, frame_idx: int) -> dict:
+def eval_target_fk_frame(actor_dict: dict, gta_bind: dict, frame_idx: int) -> dict:
     """Exact mirror of `skeleton.rs`: evaluates world (pos, rot) of all bind bones at `frame_idx`."""
     track_map = {}
     for tr in actor_dict["tracks"]:
@@ -1035,17 +1035,17 @@ def eval_penis_chain(pelv_pos, pelv_rot, bend_deg: float):
 
 def solve_stage_alignment(actor0: dict, actor1: dict, gta_mr1: dict, gta_fr1: dict, fc: int, mode: str, ground_mode: str = "both"):
     """
-    Computes exact `(actor0_offset, actor1_offset, penis_bend_deg, summary)` using exact GTA 6 FK
+    Computes exact `(actor0_offset, actor1_offset, penis_bend_deg, summary)` using exact the Xbox title FK
     on the REAL `MH_C_PenisBase..Tip` shaft and REAL `bodygenitalsgen_fr1_008` / `FB_Jaw` landmarks.
     """
     sample_frames = sorted(set(int(round(i * (fc - 1) / 11.0)) for i in range(12))) if fc > 1 else [0]
-    fk0 = [eval_gta6_fk_frame(actor0, gta_mr1, fi) for fi in sample_frames]
-    fk1 = [eval_gta6_fk_frame(actor1, gta_fr1, fi) for fi in sample_frames]
+    fk0 = [eval_target_fk_frame(actor0, gta_mr1, fi) for fi in sample_frames]
+    fk1 = [eval_target_fk_frame(actor1, gta_fr1, fi) for fi in sample_frames]
 
     support_bones = ("SKEL_L_Foot", "SKEL_R_Foot", "SKEL_L_Toe0", "SKEL_R_Toe0", "SKEL_L_Calf", "SKEL_R_Calf", "SKEL_Pelvis", "SKEL_Spine2")
     m_min_z = min(f0[bn][0][2] for f0 in fk0 for bn in support_bones if bn in f0)
     f_min_z = min(f1[bn][0][2] for f1 in fk1 for bn in support_bones if bn in f1)
-    floor_tgt = GTA6_FLOOR_Z + 0.015
+    floor_tgt = TARGET_FLOOR_Z + 0.015
 
     # 1) Ground primary actor(s) onto the floor BEFORE contact alignment so Jason's longer legs
     #    never sit 13 cm below Mandy's knees and neither actor sinks underground.
@@ -1170,8 +1170,8 @@ def solve_stage_alignment(actor0: dict, actor1: dict, gta_mr1: dict, gta_fr1: di
     final_m_min = m_min_z + off0[2]
     final_f_min = f_min_z + off1[2]
     lowest = min(final_m_min, final_f_min)
-    if lowest < GTA6_FLOOR_Z - 0.02:
-        lift = (GTA6_FLOOR_Z + 0.01) - lowest
+    if lowest < TARGET_FLOOR_Z - 0.02:
+        lift = (TARGET_FLOOR_Z + 0.01) - lowest
         off0[2] += lift
         off1[2] += lift
         final_m_min += lift
@@ -1299,15 +1299,15 @@ def build_pack_from_zip(
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Convert Skyrim OStim HKX packs directly to GTA 6 .panim packs")
+    ap = argparse.ArgumentParser(description="Convert Skyrim OStim HKX packs directly to the Xbox title .panim packs")
     ap.add_argument("--billyy-zip", required=True, help="Path to source HKX animation pack .zip")
     ap.add_argument("--out-dir", default="packs", help="Output directory for compiled .panim packs")
     args = ap.parse_args()
 
     sky_male = load_skyrim_skeleton(os.path.join(RIGS_DIR, "skyrim", "skeleton.hkx"))
     sky_female = load_skyrim_skeleton(os.path.join(RIGS_DIR, "skyrim", "skeleton_female.hkx"))
-    gta_mr1 = json.load(open(os.path.join(RIGS_DIR, "gta6_mr1_bind.json"), "r", encoding="utf-8"))
-    gta_fr1 = json.load(open(os.path.join(RIGS_DIR, "gta6_fr1_bind.json"), "r", encoding="utf-8"))
+    gta_mr1 = json.load(open(os.path.join(RIGS_DIR, "target_mr1_bind.json"), "r", encoding="utf-8"))
+    gta_fr1 = json.load(open(os.path.join(RIGS_DIR, "target_fr1_bind.json"), "r", encoding="utf-8"))
 
     # Curated starter pack replacing the placeholder `mandy_bedroom_core` with real Billyy OStim
     # full-body paired scenes covering Foreplay -> Oral -> Missionary -> Doggystyle -> Cowgirl -> Spooning!

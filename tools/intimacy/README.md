@@ -1,4 +1,4 @@
-# GTA 6 Intimacy Framework — Animation Pack Authoring Guide
+# the Xbox title Intimacy Framework — Animation Pack Authoring Guide
 
 This toolchain converts paired two-character Blender animations (authored from scratch or retargeted from Skyrim XP32, Sims 4, GTA V, or Mixamo rigs) into compact `.panim` binary files loaded at runtime by `bbc-mods/mods/intimacy`.
 
@@ -18,12 +18,12 @@ mods/intimacy/packs/
 
 ## Quick Start (Retargeting a Pack in Blender)
 
-1. Export the GTA 6 template rig and bone-mapping presets once:
+1. Export the the Xbox title template rig and bone-mapping presets once:
    ```powershell
    python tools\intimacy\export_rigs.py
    ```
-   This writes `tools\intimacy\rigs\retarget_presets.json` (Skyrim XP32 / Sims 4 / Mixamo -> GTA 6 `SKEL_*`) and exports the `fr1` template rig.
-2. In Blender, duplicate the GTA 6 rig into two armatures named `Actor0_Jason` and `Actor1_Mandy` (standing on `Z = 0` relative to the bed anchor).
+   This writes `tools\intimacy\rigs\retarget_presets.json` (Skyrim XP32 / Sims 4 / Mixamo -> the Xbox title `SKEL_*`) and exports the `fr1` template rig.
+2. In Blender, duplicate the the Xbox title rig into two armatures named `Actor0_Jason` and `Actor1_Mandy` (standing on `Z = 0` relative to the bed anchor).
 3. Import your source paired animation (e.g., Skyrim `.hkx` converted to `.fbx`, Sims 4 `.blend`, or GTA V `.ycd` via Sollumz) and retarget onto `Actor0_Jason` and `Actor1_Mandy` using Rokoko Studio Live (free Blender add-on) or Auto-Rig Pro with the bone names from `retarget_presets.json`.
 4. Export both armatures + their baked animation to a single `.glb` (glTF 2.0 Binary, with Animations checked).
 5. Compile `.glb` -> `.panim`:

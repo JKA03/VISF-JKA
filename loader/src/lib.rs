@@ -8,7 +8,7 @@
 //!    maps `game_scarlett_master.exe` (build 1.0.2.1):
 //!    - Captures `title_base` and reads `title_tls_index` from the PE TLS directory BEFORE
 //!      `larp_loader::tls::redirect` zeroes `AddressOfIndex`.
-//!    - Places a one-shot 14-byte jump at GTA 6's `mainCRTStartup` (`base + 0x056A_1EC8`).
+//!    - Places a one-shot 14-byte jump at the game's `mainCRTStartup` (`base + 0x056A_1EC8`).
 //! 3. At the exact moment `larp.exe` finishes ALL of its own setup (`tls::redirect`,
 //!    `bind_imports`, `recording_threads`, `bvh_builder`, `dlss`, `mapmouse`, `vehicle`,
 //!    `prompts`) and invokes `base + 0x056A_1EC8`:
@@ -33,7 +33,7 @@ use windows_sys::Win32::System::LibraryLoader::{
 use windows_sys::Win32::System::Memory::{PAGE_EXECUTE_READWRITE, PAGE_READWRITE, VirtualProtect};
 use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
 
-// GTA 6 build 1.0.2.1 (`game_scarlett_master.exe`) verified constants.
+// the Xbox title build 1.0.2.1 (`game_scarlett_master.exe`) verified constants.
 const TITLE_ENTRY_RVA: usize = 0x056A_1EC8;
 const TITLE_ENTRY_BYTES: [u8; 14] = [
     0x48, 0x83, 0xEC, 0x28, // sub rsp, 0x28
@@ -270,7 +270,7 @@ unsafe fn cstr_eq(mut ptr: *const u8, expected: &[u8]) -> bool {
     unsafe { *ptr == 0 }
 }
 
-/// Checks if a freshly mapped module is GTA 6 (`game_scarlett_master.exe` build 1.0.2.1).
+/// Checks if a freshly mapped module is the Xbox title (`game_scarlett_master.exe` build 1.0.2.1).
 /// Returns `Some(tls_index)` if matched.
 unsafe fn inspect_title_image(base: usize) -> Option<u32> {
     if base < 0x10000 {
@@ -356,14 +356,14 @@ unsafe extern "system" fn hook_load_library_ex_w(
     h
 }
 
-/// Runs on the title's main thread right BEFORE GTA 6's first instruction executes,
+/// Runs on the title's main thread right BEFORE the game's first instruction executes,
 /// AFTER stock `larp.exe` has finished 100% of its own hooks, TLS redirect, and import binding.
 unsafe extern "system" fn title_entry_trampoline(param: *mut c_void) -> u32 {
     let base = TITLE_BASE.load(Ordering::Acquire);
     let tls_idx = TITLE_TLS_INDEX.load(Ordering::Acquire);
     let entry_addr = base + TITLE_ENTRY_RVA;
 
-    // 1) Restore the exact original 14 bytes of GTA 6's entry point.
+    // 1) Restore the exact original 14 bytes of the game's entry point.
     let target = entry_addr as *mut u8;
     let mut old = 0u32;
     if unsafe { VirtualProtect(target.cast(), 14, PAGE_EXECUTE_READWRITE, &mut old) } != 0 {
@@ -386,7 +386,7 @@ unsafe extern "system" fn title_entry_trampoline(param: *mut c_void) -> u32 {
         }
     }
 
-    // 3) Hand control cleanly to GTA 6's real entry point!
+    // 3) Hand control cleanly to the game's real entry point!
     type Entry = unsafe extern "system" fn(*mut c_void) -> u32;
     let real_entry: Entry = unsafe { std::mem::transmute(entry_addr) };
     unsafe { real_entry(param) }

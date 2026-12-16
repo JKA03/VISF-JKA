@@ -7,7 +7,7 @@
 > [!IMPORTANT]
 > **No Support for Third-Party Mods or Other Frameworks:** We do **not** provide support or compatibility for other mods or other people's frameworks/loaders. Do **not** ask or open issues requesting support for external mods or frameworks — it will not happen.
 
-**VISF (VI Sex Framework)** is a native paired-animation and intimacy framework for GTA 6 running on **[LarpCity (LARP)](https://github.com/larpcity/larp/releases)** and **[VODKA](https://github.com/skuza-oss/vodka/releases)** — built with 100% native engine integration (zero savegame mutation, zero external overlays, full keyboard, mouse, and controller support).
+**VISF (VI Sex Framework)** is a native paired-animation and intimacy framework for an Xbox title running on **[LarpCity (LARP)](https://github.com/larpcity/larp/releases)** and **[VODKA](https://github.com/skuza-oss/vodka/releases)** — built with 100% native engine integration (zero savegame mutation, zero external overlays, full keyboard, mouse, and controller support).
 
 ---
 
@@ -16,7 +16,7 @@
 - **[EXTREME WIP] Lucia Street Escort, Stripper Pole Dancing & Street Twerk (Lucia, Mandy & Vicki):**
   - > **EXTREME WIP:** This new female-side solicitation, pole dancing, and street-client section is an **early experimental work in progress** — it works end-to-end, but still has animation quirks (such as occasional front-seat clipping in smaller cars and pole moves still being tuned).
   - **Native Stripper Pole Dancing:** Walk up to real stripper poles (including Lucia's apartment pole) for native `CUiPrompt` controls (`[Y / E]` Dance / Next Move, `[X / G]` Strip Top / Strip Naked / Restore, `[B]` Stop) with VI CBBE & jiggle physics.
-  - **Street Twerk & Paid Client Pickups:** Press **`T`** (KB) or **`LB + D-Pad Down`** (Controller) outdoors to twerk and attract a male driver. He pulls over, exits, walks up to negotiate (**`$200`** Keep Outfit / **`$350`** Nude via GTA 6's native choice modal), waits for you to board passenger via **`[Y / E]`**, and drives you to a secluded spot (or pull over early via **`[X / G]`** *Tell Client to Park Here*).
+  - **Street Twerk & Paid Client Pickups:** Press **`T`** (KB) or **`LB + D-Pad Down`** (Controller) outdoors to twerk and attract a male driver. He pulls over, exits, walks up to negotiate (**`$200`** Keep Outfit / **`$350`** Nude via the game's native choice modal), waits for you to board passenger via **`[Y / E]`**, and drives you to a secluded spot (or pull over early via **`[X / G]`** *Tell Client to Park Here*).
   - **Secluded-Spot Car, Hood, Wall & Street Sessions + Real Payout:** Once parked at the secluded spot, start inside the car (**`[X / G]`** Front Seat, **`[B]`** Backseat / Truck Bed) **or** step out of the car so he follows you on foot (`CPedGroup`) for paid **Car Hood / Trunk / Truck Bed / Side**, **Wall**, or open **Street** scenes (`[Y / E]`), crediting real persisted cash (`+$200` / `+$350`) on completion.
 
 - **Playable Lucia Protagonist Support (Including Character-Swapped Mandy & Vicki):**
@@ -31,7 +31,7 @@
 - **Native Paired Animation Engine (`mods/intimacy`):**
   - Live runtime skeleton pose driver (`crSkeleton::PoseAndUpdateFused`), smooth cross-fade stage transitions, playback speed control, and live actor alignment nudging.
   - Real-time 3D spring-damper **breast & booty jiggle physics** (`SEC_L/R_Full_Breast`, `MH_L/R_Butt`, `BM_pelvisRear`) and **male genital rig posing** (`MH_C_PenisBase..Tip`).
-  - Dynamic **FaceEngine facial expressions** (eye-gaze, eyelids, mouth/jaw, oral mouth-lock) and **native GTA 6 VOFX voice audio**.
+  - Dynamic **FaceEngine facial expressions** (eye-gaze, eyelids, mouth/jaw, oral mouth-lock) and **native in-game VOFX voice audio**.
   - **Scene Orbit & POV Camera** (`Game`, `Free Orbit`, `Jason POV`, `Partner POV`, `Cinematic Close-Up`) with non-invasive raw mouse sharing (compatible with both LARP and VODKA's aiming thread).
   - **Whole-Scene Positioning & Clean HUD:** Move, lift, and rotate both actors together cleanly out of furniture/walls on controller (`RB` + sticks/D-Pad) or keyboard (`Numpad`), automatic `WorldProbe` floor/wall boundary clearance & lying-stage floor lift, stabilized SMH/SecMo hair physics, plus a **Scene Status Notifications** toggle in **Mod Settings → Intimacy** for a clean HUD.
   - **Atomic outfit stripping & restoration** — strips actors cleanly for scenes and restores every worn piece atomically on exit.
@@ -54,10 +54,10 @@
   - **Crib Furniture:** Walk up to real beds, couches, chairs, tables, or kitchen counters inside safehouses with any following companion (Mandy, Fappages escorts, or Pester dates) to get native **`Use Bed / Couch / Chair / Table / Counter with <Name>`** prompts (`[Y / E]`), validated via `CObjectPool` + `CBuildingPool` + `WorldProbe`.
   - **Public & Alley Walls:** Press up against any real vertical wall anywhere in Leonida with a following companion for **`Use Wall with <Name>`** (`[Y / E]`).
   - **Parked Car Sex & Open Pickup Truck Beds:** Stop completely in any parked car with your companion for **`[X / G]` Use Front Seat** and **`[B]` Use Backseat** (sedans/SUVs/vans) or **`[B]` Use Truck Bed** (open-bed pickup trucks, using full Bed poses right on top of the truck bed) — keeping **`[Y]`** 100% free to enter/exit vehicles. On foot beside a parked vehicle, press **`[X / G]`** for **`Use Car Hood`**, **`Use Car Trunk`**, **`Use Truck Bed`**, or **`Use Car Side`**.
-- **Pester — Native GTA 6 Dating App / Tinder Parody (Free-Roam as Jason):**
-  - Injects a native **`Pester`** app tile (with custom glossy coral/pink Tinder-flame icon) & home screen banner onto Jason's smartphone alongside **Fappages** and **WhatUp!**, using GTA 6's actual `app_dating` (`UiDatingApp`) DataModel and screens.
+- **Pester — native in-game Dating App / Tinder Parody (Free-Roam as Jason):**
+  - Injects a native **`Pester`** app tile (with custom glossy coral/pink Tinder-flame icon) & home screen banner onto Jason's smartphone alongside **Fappages** and **WhatUp!**, using the game's actual `app_dating` (`UiDatingApp`) DataModel and screens.
   - Swipe through **20 curated Vice City women** (17 diverse Gym & Workout women + 3 Ocean Beach bikini women — *Valeria, Imani, Kira, Chloe, Brianna, Camila, Bailey, Kat, Andy, Priya, Mei, Elena, Nia, Sofia, Gabriela, Skylar, Tasha, Zoe, Monique, Aanya*) with custom photorealistic `512×1024` Vice City profile photos, bios, and real Vice City pickup locations (*Ajax Gym, Venus Fitness, Zenith Gym, Dynamix Fitness, Ocean Beach*).
-  - **Dislike** loops seamlessly through all 20 profiles without ever removing anyone (so a misclick never loses a match); **Like** opens GTA 6's native **"IT'S A MATCH!"** screen (`SCRN_App_Dating_Match`) with Jason's avatar alongside her photo and a native **`Message <Name> on WhatUp!`** prompt.
+  - **Dislike** loops seamlessly through all 20 profiles without ever removing anyone (so a misclick never loses a match); **Like** opens the game's native **"IT'S A MATCH!"** screen (`SCRN_App_Dating_Match`) with Jason's avatar alongside her photo and a native **`Message <Name> on WhatUp!`** prompt.
   - **Free (`$0`) WhatUp! meetup handoff** dispatches her real in-game 3D ped (`model_key` + gym/beach `outfit_id`) to meet at her Vice City gym/beach or walk right up to Jason's crib, complete with skin-tone-matched nipples, areolas, and whitelisted `FEM_GENITALS`.
 - **Fappages — Native Smartphone Backpages Parody App (Free-Roam as Jason):**
   - Injects a native **`Fappages`** app tile (with custom neon magenta/violet `"FP"` + heart icon) & banner onto Jason's smartphone home screen with full keyboard, mouse, and controller support.
@@ -76,12 +76,12 @@
 
 ## One-Time Texture Patches (1-Click — Zero Game Files Redistributed)
 
-Both texture patches modify **only** specific unused/target chunks inside your own local GTA 6 files, automatically save a `.bbc-orig` backup, and can be restored to 100% stock in 1 click at any time.
+Both texture patches modify **only** specific unused/target chunks inside your own local the Xbox title files, automatically save a `.bbc-orig` backup, and can be restored to 100% stock in 1 click at any time.
 
 ### 1. Pester & Fappages UI Art Patch (20 AI Profile Portraits + Custom Phone App Icons)
-- Stock GTA 6 `data\ttdb\ui\ttdb_ui.ttpf` does not ship Pester's 20 custom AI profile portraits or the custom circular Pester (flame) and Fappages (`"FP"`) home screen icons.
+- stock game `data\ttdb\ui\ttdb_ui.ttpf` does not ship Pester's 20 custom AI profile portraits or the custom circular Pester (flame) and Fappages (`"FP"`) home screen icons.
 - Run **`Pester-UI-Patcher.exe`** (from **[Releases](../../releases)**) — **or** inside **[BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases)** (`v0.3.16+`), open **Mods → VISF (VI Sex Framework — WIP)** and click **Apply Pester & Fappages UI Art Patch**:
-  1. Close GTA 6 / VODKA / LARP first.
+  1. Close the Xbox title / VODKA / LARP first.
   2. Click **Apply** (takes ~0.4 seconds).
   3. Backs up your original file to `data\ttdb\ui\ttdb_ui.ttpf.bbc-orig`, patches **only** 22 unused slots (20 unused collectible card-back slots + `APP_ICON_CRYPTO` + `APP_ICON_GROUP_MESSENGER`), and verifies the patched output. Click **Restore** anytime to go back to 100% stock.
 - *Without this patch, Pester and Fappages still function without crashing, but show stock placeholder card-backs and unused stock app icons.*
@@ -90,7 +90,7 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 1. **Skin-Tone-Matched Vagina & Nipples (Automatic in BOTH VISF & VICBBE — No Extra Step Required):**
    - Both **VISF** and **VICBBE** standalone automatically stream, whitelist, and equip Mandy's exact **skin-tone-matched `fr1` vagina (`0x1EE1_EFB2`, lower diffuse `0x02c1b0930d8c1f3f`, byte-for-byte match to Mandy's `bodylowers`)** and **Mandy-tone nipples (`0x768F_20FB`)** at runtime.
 2. **Matching Rosy-Tan Chest Areolas (1-Click Patcher — Required Once for BOTH VISF & VICBBE):**
-   - Stock GTA 6 ships Mandy's chest diffuse texture (`#988` inside `data\ttdb\peds\ttdb_peds_1_3.ttpf`) with smooth, unpainted skin over the chest area.
+   - stock game ships Mandy's chest diffuse texture (`#988` inside `data\ttdb\peds\ttdb_peds_1_3.ttpf`) with smooth, unpainted skin over the chest area.
    - Run **`Mandy-Areola-Patcher.exe`** (from **[Releases](../../releases)**) — **or** click **Apply Mandy Areola Patch** on the VISF tab inside **BBC Mod Manager** (backs up `ttdb_peds_1_3.ttpf.bbc-orig`, takes ~2 seconds, 1-click Restore anytime). Apply it once and **both** VISF and **[VICBBE](https://github.com/fxceless/VICBBE)** automatically use it.
 
 ---
@@ -101,7 +101,7 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 
 1. Download **`BBC-Mod-Manager.exe`** (`v0.3.16+`) from **[fxceless/bbc-mods Releases](https://github.com/fxceless/bbc-mods/releases)**.
 2. In Step 1, pick **VODKA** or **LARP** (BBC Mod Manager auto-detects both and lets you switch in 1 click) and click **Install** — this installs the universal DLL loader, VISF, and both `.panim` animation packs into the exact layout for VODKA or LARP automatically.
-3. Open the **Mods** tab → **VISF (VI Sex Framework — WIP)** → turn on **Intimacy Framework**, then click **Apply Pester & Fappages UI Art Patch** and **Apply Mandy Areola Patch** right on the same tab (auto-detects your GTA 6 folder from `launcher-config.json` on VODKA or `game-dir.txt` on LARP).
+3. Open the **Mods** tab → **VISF (VI Sex Framework — WIP)** → turn on **Intimacy Framework**, then click **Apply Pester & Fappages UI Art Patch** and **Apply Mandy Areola Patch** right on the same tab (auto-detects your the Xbox title folder from `launcher-config.json` on VODKA or `game-dir.txt` on LARP).
 4. Click **Play** (or **Open VODKA** on VODKA to launch `vodka-launcher.exe`).
 
 ### Option 2: Standalone Manual Install (VISF Only — Zero Other Mods)
@@ -111,7 +111,7 @@ Both texture patches modify **only** specific unused/target chunks inside your o
    - **VODKA (flat layout):** place `xinput1_4.dll` and `bbc_mods.dll` next to `vodka.exe` in your VODKA root folder, and keep `mods\intimacy\packs\...` in the VODKA root folder (or use **BBC Mod Manager** to install automatically).
    - **LARP:** extract directly into your LARP root folder (`bin\xinput1_4.dll`, `bin\bbc_mods.dll`, `mods\intimacy\packs\...` — never replaces `bin\larp.exe`).
 3. Run **`Pester-UI-Patcher.exe`** once (for Pester's 20 AI portraits + custom Pester & Fappages phone icons) and **`Mandy-Areola-Patcher.exe`** once (for Mandy's matching chest areolas).
-4. Launch GTA 6, open **Pause Menu → Mod Settings → Intimacy**, and toggle **Intimacy Framework** ON (or set `intimacy.enabled=1` in `mods.ini`).
+4. Launch the Xbox title, open **Pause Menu → Mod Settings → Intimacy**, and toggle **Intimacy Framework** ON (or set `intimacy.enabled=1` in `mods.ini`).
 
 ---
 
@@ -146,9 +146,9 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 ## Honest Limitations (Current WIP Build)
 
 - **One-time UI Art Patch required for custom Pester photos & phone icons:** Because VISF never redistributes copyrighted game archives, you must run **`Pester-UI-Patcher.exe`** (or click **Apply Pester & Fappages UI Art Patch** in BBC Mod Manager) once to patch your local `data\ttdb\ui\ttdb_ui.ttpf`. Without it, both apps still work functionally without crashing, but show stock unused icons and stock card-back placeholders instead of the 20 AI portraits and custom icons.
-- **Free-roam Jason & Lucia (hidden during missions):** Pester, Fappages, and Contacts/WhatUp! companions automatically switch rosters between Jason (women) and Lucia (men) during free-roam and stay hidden during active missions. Lucia's Men's Edition Fappages/Pester currently reuse GTA 6's built-in contact/UI portrait slots while Jason's 20 Pester portraits use `Pester-UI-Patcher.exe`.
+- **Free-roam Jason & Lucia (hidden during missions):** Pester, Fappages, and Contacts/WhatUp! companions automatically switch rosters between Jason (women) and Lucia (men) during free-roam and stay hidden during active missions. Lucia's Men's Edition Fappages/Pester currently reuse the game's built-in contact/UI portrait slots while Jason's 20 Pester portraits use `Pester-UI-Patcher.exe`.
 - **No savegame persistence for Pester matches:** Match history and swipe deck position reset on game restart / save reload by design so VISF never mutates or risks corrupting your save files.
-- **Shared intimate audio & text-only WhatUp! scheduling:** Pester dates spawn their real in-game GTA 6 3D gym/beach ped models & outfits with skin-tone-matched nipples, areolas, and genitals, while in-scene moans use VISF's shared native VOFX voice pool and WhatUp! meetups use text-only replies (no custom voice-acted phone calls).
+- **Shared intimate audio & text-only WhatUp! scheduling:** Pester dates spawn their real in-game the Xbox title 3D gym/beach ped models & outfits with skin-tone-matched nipples, areolas, and genitals, while in-scene moans use VISF's shared native VOFX voice pool and WhatUp! meetups use text-only replies (no custom voice-acted phone calls).
 - **One active companion at a time:** Only one Pester, Fappages, or Mandy companion is active at a time; send your current partner home (or start a new chat) to switch.
 - **EXTREME WIP — Lucia Street Escort / Stripper Pole / Twerk:** Newly added experimental feature — works end-to-end (pole dance, street twerk, client pull-up, negotiation, passenger ride, secluded car/hood/wall/street scenes, and real Wallet payout), but smaller cars can still clip in front-seat positions and several animations are still being refined. (If using **VI OBody** alongside VISF on controller, both default to `LB + D-Pad Down` — rebind OBody under **Mod Settings → OBody: NPC Switcher**.)
 - **WIP multi-mod compatibility:** Running other gameplay mods simultaneously with VISF may occasionally cause conflicts — disable other mods in **Pause Menu → Mod Settings** if you hit unexpected behavior.

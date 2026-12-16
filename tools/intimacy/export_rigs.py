@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-export_rigs.py — Export GTA 6 male (mr1, Jason) & female (fr1, Mandy) master skeleton templates
+export_rigs.py — Export the Xbox title male (mr1, Jason) & female (fr1, Mandy) master skeleton templates
 to glTF (.glb) via src/Leonida/tools/anim_glb.py, and write reusable Blender retargeting presets
 (retarget_presets.json) mapping Skyrim XP32, Sims 4, and Mixamo/Standard Humanoid bones onto
-GTA 6's shared 78-bone SKEL_* hierarchy.
+the game's shared 78-bone SKEL_* hierarchy.
 """
 
 import argparse
@@ -12,16 +12,16 @@ import os
 import subprocess
 import sys
 
-ROOT = os.environ.get("GTA6_ROOT", os.getcwd())
+ROOT = os.environ.get("target_ROOT", os.getcwd())
 PACKS_RPF = os.path.join(ROOT, "packs.rpf")
 ANIM_GLB = os.path.join(ROOT, "tools", "anim_glb.py")
 
 # Verified master humanoid fragment stream offsets from docs/character_skeleton.md (Xbox 1.0.2.1)
 FEMALE_SKEL_OFFSET = "0x45417010"  # ambient_femalebody_head.#ft (596 bones, fr1 — Mandy/Lucia)
 
-# Reusable Blender retarget bone map presets (source bone -> GTA 6 SKEL_* bone)
+# Reusable Blender retarget bone map presets (source bone -> the Xbox title SKEL_* bone)
 RETARGET_PRESETS = {
-    "gta6_core_bones": [
+    "target_core_bones": [
         "SKEL_ROOT",
         "SKEL_Pelvis",
         "SKEL_Spine_Root",
@@ -49,7 +49,7 @@ RETARGET_PRESETS = {
         "SKEL_R_Foot",
         "SKEL_R_Toe0",
     ],
-    "skyrim_xp32_to_gta6": {
+    "skyrim_xp32_to_target": {
         "NPC Root [Root]": "SKEL_ROOT",
         "NPC Pelvis [Pelv]": "SKEL_Pelvis",
         "NPC Spine [Spn0]": "SKEL_Spine0",
@@ -74,7 +74,7 @@ RETARGET_PRESETS = {
         "NPC R Foot [Rft ]": "SKEL_R_Foot",
         "NPC R Toe0 [RToe]": "SKEL_R_Toe0",
     },
-    "sims4_to_gta6": {
+    "sims4_to_target": {
         "b__ROOT__": "SKEL_ROOT",
         "b__Pelvis__": "SKEL_Pelvis",
         "b__Spine0__": "SKEL_Spine0",
@@ -99,7 +99,7 @@ RETARGET_PRESETS = {
         "b__R_Foot__": "SKEL_R_Foot",
         "b__R_Toe__": "SKEL_R_Toe0",
     },
-    "mixamo_to_gta6": {
+    "mixamo_to_target": {
         "mixamorig:Hips": "SKEL_Pelvis",
         "mixamorig:Spine": "SKEL_Spine0",
         "mixamorig:Spine1": "SKEL_Spine1",
@@ -127,7 +127,7 @@ RETARGET_PRESETS = {
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Export GTA 6 Blender template rigs and retarget presets")
+    ap = argparse.ArgumentParser(description="Export the Xbox title Blender template rigs and retarget presets")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "tools", "intimacy", "rigs"))
     ap.add_argument("--presets-only", action="store_true")
     args = ap.parse_args()
@@ -142,10 +142,10 @@ def main():
         return
 
     if not os.path.exists(ANIM_GLB) or not os.path.exists(PACKS_RPF):
-        print("Missing anim_glb.py or GTA 6/packs.rpf; skipped .glb rig export.", file=sys.stderr)
+        print("Missing anim_glb.py or the Xbox title/packs.rpf; skipped .glb rig export.", file=sys.stderr)
         return
 
-    out_female = os.path.join(args.out_dir, "gta6_female_fr1.glb")
+    out_female = os.path.join(args.out_dir, "target_female_fr1.glb")
     cmd = [sys.executable, "-I", ANIM_GLB, PACKS_RPF, out_female, "--skeleton", FEMALE_SKEL_OFFSET]
     print("Running:", " ".join(cmd))
     subprocess.run(cmd, check=True)

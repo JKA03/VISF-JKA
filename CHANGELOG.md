@@ -10,7 +10,7 @@
 
 ## v0.1.10-wip (2026-12-14)
 - **Fixed Ambient / Nudist-Beach Scenario NPCs Despawning Mid-Scene (Fixes [#9](https://github.com/fxceless/VISF/issues/9)):**
-  - Detoured GTA 6's `CanPedBeDeleted` (`0x1450C1070`) and `CEntity::QueueDestroy` (`0x1409EA7E0`) to protect active non-player VISF scene and choice-modal partners from `CPedPopulation` / scenario-point recycling when tasks are cleared on start, without leaking permanent mission-entity slots (protection automatically clears on scene exit/unlock).
+  - Detoured the game's `CanPedBeDeleted` (`0x1450C1070`) and `CEntity::QueueDestroy` (`0x1409EA7E0`) to protect active non-player VISF scene and choice-modal partners from `CPedPopulation` / scenario-point recycling when tasks are cleared on start, without leaking permanent mission-entity slots (protection automatically clears on scene exit/unlock).
   - Preserved native `SLOT_FEMALE_GENITALS` on already-nude ambient beach women instead of stacking a duplicate genital mesh on top.
 
 ## v0.1.9-wip (2026-12-14)
@@ -25,8 +25,8 @@
   - Added backwards-compatible `oral_role` (`none` / `female_to_male` / `male_to_female` / `mutual_69`) driving live male head/jaw/tongue tracking toward `FR1_VAGINA_IN_PELVIS` during cunnilingus, facesitting, and 69.
   - Bundled 5 new female-oriented packs (prioritized first when playing as Lucia, also usable by Jason): **`lucia_pleasure_bed`** (14), **`lucia_femdom_riding`** (12), **`lucia_furniture_pleasure`** (8), **`lucia_table_pleasure`** (6), and **`lucia_wall_pleasure`** (6) — all calibrated and aligned for beds, couches, chairs, tables, counters, and walls.
 - **NEW — All 15 Safehouses, Multi-Floor Interior Arrival & True Native Companion AI:**
-  - Expanded Mode B safehouse walk-up coverage to all **15 verified GTA 6 safehouse zones** (including multi-floor apartments with live foyer/elevator door detection) and added `WorldProbe` floor-snapping on Mode A pickups.
-  - Upgraded companion AI to GTA 6's native **`REL_PLAYER_ALLY`** (`0xA448_EF1C`), **`PED_CONFIG_FLAG_PLAYER_ALLY_COMPANION`** (`222`), and **`SET_BLOCKING_OF_NON_TEMPORARY_EVENTS`** (`RVA_SET_PED_EVENT_BLOCKING`) alongside `CPedGroup` so companions never flee, pull out phones, or wander off between scenes.
+  - Expanded Mode B safehouse walk-up coverage to all **15 verified the Xbox title safehouse zones** (including multi-floor apartments with live foyer/elevator door detection) and added `WorldProbe` floor-snapping on Mode A pickups.
+  - Upgraded companion AI to the game's native **`REL_PLAYER_ALLY`** (`0xA448_EF1C`), **`PED_CONFIG_FLAG_PLAYER_ALLY_COMPANION`** (`222`), and **`SET_BLOCKING_OF_NON_TEMPORARY_EVENTS`** (`RVA_SET_PED_EVENT_BLOCKING`) alongside `CPedGroup` so companions never flee, pull out phones, or wander off between scenes.
 - **Live-verified in-game** on **VODKA** (`67/67` unit tests passing; verified Lucia + Character-Swapped Mandy, Fappages Men's Edition, Pester Men's Edition, Contacts/WhatUp!, all 5 new Lucia packs, male-to-female cunnilingus/facesitting/69 tracking, skin-tone male genitals, Mandy's `0x1EE1_EFB2` swapped vagina + `0x768F_20FB` nipples, and native `REL_PLAYER_ALLY` companion retention).
 
 ## v0.1.8-wip (2026-12-13)
@@ -34,15 +34,15 @@
   - Full hot-reloading keybind system (`intimacy-keys.ini`, ~1.5s live reload) with 4 keyboard presets (`Default`, `TKL / 60%`, `VODKA-Safe`, `VODKA + TKL`), standard/swapped controller modifier presets (`LB Actions / RB Move` vs `RB Actions / LB Move`), and per-action rebinding directly inside **Pause Menu → Mod Settings → Intimacy** (now organized into dedicated **`INTIMACY`**, **`CONTROLLER KEYBINDS`**, and **`KEYBOARD & MOUSE KEYBINDS`** sections).
   - Supports single keys, 2-input KB+M combos (`Ctrl+E`, `Alt+WheelUp`, etc.), mouse buttons (`LMB`, `RMB`, `MMB`, `Mouse4`, `Mouse5`), scroll wheel (`WheelUp`, `WheelDown`), optional `kb_move_mod` hold-to-move/rotate, and arbitrary 2-button controller combos (`LB+Y`, `LT+X`, `L3+Y`, etc.; PlayStation aliases `L1`/`R1`/`Cross`/`Triangle` also parse).
 - **NEW — Native `CUiPrompt` Device-Aware Keycaps & Flag 13 Coexistence:**
-  - Parses your active `bindings.ini` (VODKA) / `controls.ini` (LARP) at runtime so crib prompts (**`Spend Time With <Name>`** / **`Send <Name> Home`**) render genuine native GTA 6 keycap icons (e.g. **`(Ctrl) (E)`**, **`(Ctrl) (R)`**, or **`(F)`** / **`(Space)`**) with zero fake bracket text, automatically switching live between KB+M keycaps and controller button icons as you switch devices.
-  - Uses GTA 6's native `FLAG_ALLOW_CONCURRENT_MODES` (bit 13) + `CUiPrompt+0xC7A` slot masks (`1`/`2`) so simultaneous crib prompts sharing a modifier (e.g. `LB+Y` + `LB+X` or `Ctrl+E` + `Ctrl+R`) coexist cleanly while evicting conflicting vanilla prompts.
+  - Parses your active `bindings.ini` (VODKA) / `controls.ini` (LARP) at runtime so crib prompts (**`Spend Time With <Name>`** / **`Send <Name> Home`**) render genuine native in-game keycap icons (e.g. **`(Ctrl) (E)`**, **`(Ctrl) (R)`**, or **`(F)`** / **`(Space)`**) with zero fake bracket text, automatically switching live between KB+M keycaps and controller button icons as you switch devices.
+  - Uses the game's native `FLAG_ALLOW_CONCURRENT_MODES` (bit 13) + `CUiPrompt+0xC7A` slot masks (`1`/`2`) so simultaneous crib prompts sharing a modifier (e.g. `LB+Y` + `LB+X` or `Ctrl+E` + `Ctrl+R`) coexist cleanly while evicting conflicting vanilla prompts.
 - **NEW — In-Scene Gameplay Control Lock & Active-Device Crib Modifier Guard:**
   - Hooks `CControlMgr::UpdateIdleCheck()` to cleanly suppress conflicting gameplay inputs during active scenes (keeping Start/Esc pause always reachable) and selectively suppresses only the active device's crib combo modifiers while near a partner so holding `LB` or `Ctrl` never opens the Weapon Wheel or crouches.
 
 ## v0.1.7-wip (2026-12-13)
 - **NEW — Real Crib Furniture Interactions (Beds, Couches, Chairs, Tables & Kitchen Counters):**
-  - Scans GTA 6's live visible `CObjectPool` (`0x0ABB_E2E8`) and `CBuildingPool` (`0x0A9E_C938`) against a verified 506-model GTA 6 furniture catalog extracted from `levels.rpf` (`am_*` furniture libraries + `ky_interiors` safehouse MLOs including Jason's Key Lento Safehouse and Mandy's house).
-  - Validates exact mattress, seat-cushion, tabletop, and concave kitchen-counter lip surfaces with native synchronous `WorldProbe` raycasts (`0x2084`) and surfaces context-specific native GTA 6 `CUiPrompt`s (**`Use Bed / Couch / Chair / Table / Counter with <Name>`** on `[Y / E]`), temporarily hiding the base standing crib prompts while active.
+  - Scans the game's live visible `CObjectPool` (`0x0ABB_E2E8`) and `CBuildingPool` (`0x0A9E_C938`) against a verified 506-model the Xbox title furniture catalog extracted from `levels.rpf` (`am_*` furniture libraries + `ky_interiors` safehouse MLOs including Jason's Key Lento Safehouse and Mandy's house).
+  - Validates exact mattress, seat-cushion, tabletop, and concave kitchen-counter lip surfaces with native synchronous `WorldProbe` raycasts (`0x2084`) and surfaces context-specific native in-game `CUiPrompt`s (**`Use Bed / Couch / Chair / Table / Counter with <Name>`** on `[Y / E]`), temporarily hiding the base standing crib prompts while active.
 - **NEW — Public & Alley Walls Anywhere in Leonida (`Use Wall with <Name>`):**
   - Detects real vertical walls anywhere in Leonida (alleys, building exteriors, interiors) with a following companion using a 5-ray vertical (knee/waist/chest) + lateral (`±0.35 m`) `WorldProbe` (`WORLD_PROBE_FLAGS_MAP = 0x4`) geometric plane check + `0.85 m` front clearance check that rejects curbs, fences, railings, poles, and trees.
 - **NEW — Parked Car Sex & Open Pickup Truck Beds (`Use Front Seat / Backseat / Truck Bed / Car Hood / Car Trunk / Car Side with <Name>`):**
@@ -58,10 +58,10 @@
 - **Live-verified in-game** on **VODKA** across all companions (Mandy, Fappages escorts, Pester dates): Crib Bed/Couch/Chair/Table/Counter, Public Walls, Car Front Seat, Car Backseat, Pickup Truck Bed, Car Side, Car Hood/Trunk, and clean separated exits.
 
 ## v0.1.6-wip (2026-12-12)
-- **NEW — Pester (Native GTA 6 Dating App / Tinder Parody, `app_dating` / `UiDatingApp`):**
+- **NEW — Pester (native in-game Dating App / Tinder Parody, `app_dating` / `UiDatingApp`):**
   - Injects a native **`Pester`** app tile & home screen banner (`Pester`) onto Jason's smartphone home screen alongside **Fappages** (`app_news`) and **Mandy Bootycall** (`WhatUp!`), with full keyboard, mouse, and controller support and zero savegame mutation.
   - Features a curated roster of **20 Vice City women** (17 diverse Vice City Gym & Workout women + 3 Ocean Beach bikini women — *Valeria, Imani, Kira, Chloe, Brianna, Camila, Bailey, Kat, Andy, Priya, Mei, Elena, Nia, Sofia, Gabriela, Skylar, Tasha, Zoe, Monique, Aanya*) with custom photorealistic `512×1024` Vice City profile portraits, bios, gym/beach occupations, and verified real Vice City pickup locations (*Ajax Gym, Venus Fitness, Zenith Gym, Dynamix Fitness, Ocean Beach*).
-  - Native swipe deck (`SCRN_App_Dating_Main`): pressing **Dislike** keeps everyone in the roster and loops smoothly around (`(cur + 1) % 20`) so a misclick never loses anyone; pressing **Like** transitions natively via `to_dating_app_match` (`0x2540_5B31`) into GTA 6's **"IT'S A MATCH!"** screen (`SCRN_App_Dating_Match`) displaying Jason's avatar (`CONTACT_JASON`) alongside her photo, with a native **`Message <Name> on WhatUp!`** `CUiPrompt`.
+  - Native swipe deck (`SCRN_App_Dating_Main`): pressing **Dislike** keeps everyone in the roster and loops smoothly around (`(cur + 1) % 20`) so a misclick never loses anyone; pressing **Like** transitions natively via `to_dating_app_match` (`0x2540_5B31`) into the game's **"IT'S A MATCH!"** screen (`SCRN_App_Dating_Match`) displaying Jason's avatar (`CONTACT_JASON`) alongside her photo, with a native **`Message <Name> on WhatUp!`** `CUiPrompt`.
   - Free (`$0`) WhatUp! meetup handoff dispatches her real 3D in-game ped (`model_key` + gym/beach `outfit_id`) to meet at her Vice City gym/beach or walk up to Jason's crib, complete with exact skin-tone-matched nipples, areolas, and whitelisted `FEM_GENITALS`.
 - **NEW — Custom 128×128 Phone Home Screen Icons + 1-Click `Pester-UI-Patcher.exe`:**
   - Replaced stock placeholder home screen icons with custom glossy circular iFruit-style icons for both **Pester** (coral/pink Tinder flame in unused `APP_ICON_CRYPTO` `0x59F8_0CD8_5776_D231` slot) and **Fappages** (neon magenta/violet `"FP"` + heart in unused `APP_ICON_GROUP_MESSENGER` `0x13F9_A5AA_F101_67D0` slot, also used for Fappages listing/article badges).
@@ -72,7 +72,7 @@
 - **NEW — Fappages (Native Backpages-Parody Smartphone App):**
   - Injects a native **`Fappages`** app tile onto Jason's smartphone home screen (with native `Fappages` app name pill on `TXT_AppName` / `GRD_AppName` via `UIDataModel::PushPropertyToTarget`, full KB+M & controller support, zero savegame mutation).
   - Features **10 Vice City escorts** (*Pricilla Pace, MonaLi$a, Jada, Kat, Sassy, Honey, Angel, Malena, Amber, Vicki*) with native in-game portraits (`ttdb_ui.ttpf`), classic mobile Backpage classifieds feed & ad detail pages, native **`Text <Name> to Book ($...)`** `CUiPrompt` handoff into **WhatUp!**, live escort arrival/pickup companion AI, real wallet cash deduction when sending an escort home, and exact skin-tone-matched nipples, areolas, and whitelisted `@123e010` female genitals.
-  - **Mandy's Contact & WhatUp! Profile Picture:** Updated Mandy's avatar from generic `CONTACT_DEFAULT` to GTA 6's built-in stock `CONTACT_MANDY` portrait (`0x70274b59cd285231`).
+  - **Mandy's Contact & WhatUp! Profile Picture:** Updated Mandy's avatar from generic `CONTACT_DEFAULT` to the game's built-in stock `CONTACT_MANDY` portrait (`0x70274b59cd285231`).
 - **Hair & Clothing Physics Stability:**
   - Suppressed SMH strand-hair simulation/colliders during paired scenes and cleared stale standing `CAnimDirectorComponentSecMo` body colliders (`[secmo + 0xC4] = 0`) so kneeling/lying hair never stretches or deforms against frozen standing capsules.
 - **Floor & Furniture Boundary Collision Fixes:**
@@ -103,14 +103,14 @@
 
 ## v0.1.2-wip (2026-12-11)
 - **Fixed keyboard/mouse & custom `controls.ini` activation on Mandy's native safehouse prompts (*Spend Time With Mandy* / *Send Mandy Home*):**
-  - Replaced hardcoded `E` / `G` and raw XInput polling with native reading of each registered `CUiPrompt`'s own `CStandardPromptMode` (`[prompt + 0xC40]`, pressed bit `+0x10` bit 0 & progress `+0x14`) updated directly by GTA 6's `CControl`.
-  - Pressing whatever keycap or button GTA 6 displays on the prompt (e.g. `F` / `E`, `B` / `MOUSE3`, custom `controls.ini`, default keyboard, Xbox `Y`/`X`, or PlayStation DualSense) now triggers natively, with a release-armed latch so holding `F`/`Y` to exit a vehicle never accidentally fires the prompt.
+  - Replaced hardcoded `E` / `G` and raw XInput polling with native reading of each registered `CUiPrompt`'s own `CStandardPromptMode` (`[prompt + 0xC40]`, pressed bit `+0x10` bit 0 & progress `+0x14`) updated directly by the game's `CControl`.
+  - Pressing whatever keycap or button the Xbox title displays on the prompt (e.g. `F` / `E`, `B` / `MOUSE3`, custom `controls.ini`, default keyboard, Xbox `Y`/`X`, or PlayStation DualSense) now triggers natively, with a release-armed latch so holding `F`/`Y` to exit a vehicle never accidentally fires the prompt.
 - **Live-verified in-game:** Both Mandy's native KB+M safehouse prompts and her skin-tone-matched vagina (`0x1EE1_EFB2`), nipples, and areolas verified active in live runtime logs (`fem_gen=true(item=0x1ee1efb2)`, zero drops, clean outfit restore on exit).
 
 ## v0.1.1-wip (2026-12-11)
 - **Fixed Mandy's skin-tone-matched vagina (`0x1EE1_EFB2`) actually rendering during VISF scenes:**
-  - Root cause: GTA 6's clothing composer (`req_add` at `0x141D8E120`) checks each genitals piece's `0x92f4b557` token (`0x143E49960`) against a global whitelist (`0x1478A94E0`) where Rockstar only hardcoded Jason and Lucia (`0x142773FF0`), silently dropping Mandy's `0x1EE1_EFB2` (`packs.rpf@3a60010`, lower diffuse `0x02c1b0930d8c1f3f`).
-  - Fix: VISF now registers Mandy's `0x1EE1_EFB2` token via GTA 6's own `0x142776A40` under the clothing lock (`0x147895AB8`) right before applying her nude outfit, so her real sculpted, skin-tone-matched vagina mesh attaches cleanly on the first try with zero drops.
+  - Root cause: the game's clothing composer (`req_add` at `0x141D8E120`) checks each genitals piece's `0x92f4b557` token (`0x143E49960`) against a global whitelist (`0x1478A94E0`) where Rockstar only hardcoded Jason and Lucia (`0x142773FF0`), silently dropping Mandy's `0x1EE1_EFB2` (`packs.rpf@3a60010`, lower diffuse `0x02c1b0930d8c1f3f`).
+  - Fix: VISF now registers Mandy's `0x1EE1_EFB2` token via the game's own `0x142776A40` under the clothing lock (`0x147895AB8`) right before applying her nude outfit, so her real sculpted, skin-tone-matched vagina mesh attaches cleanly on the first try with zero drops.
 
 ## v0.1.0-wip (2026-12-11)
 - Initial WIP standalone release of **VISF (VI Sex Framework)** with Mandy (*Pipework* sink mission hook + post-Pipework native Contacts & WhatUp! Bootycall), 19 paired animations across 2 bundled `.panim` packs, breast/booty physics, facial expressions, native VOFX voice audio, orbit/POV camera, and standalone `Mandy-Areola-Patcher.exe`.

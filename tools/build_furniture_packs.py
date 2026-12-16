@@ -3,7 +3,7 @@
 build_furniture_packs.py — Convert curated OStim Standalone furniture HKX packs into
 VISF `.panim` packs tagged with `anchor_type` ("couch", "chair", "table", "bed").
 
-Reads directly from `C:\Games\gta 6\downloads\skyrim-packs\` (.zip + extracted .7z) and
+Reads directly from `C:\Games\XboxTitle\downloads\skyrim-packs\` (.zip + extracted .7z) and
 reuses the verified Havok retargeting & contact solver from `tools/intimacy/hkx_to_panim.py`.
 """
 
@@ -14,13 +14,13 @@ import os
 import sys
 import zipfile
 
-INTIMACY_TOOLS = r"C:\Games\gta 6\tools\intimacy"
+INTIMACY_TOOLS = r"C:\Games\XboxTitle\tools\intimacy"
 sys.path.insert(0, INTIMACY_TOOLS)
 
 import hkx_to_panim as H2P
 from compile_pack import write_panim
 
-SKYRIM_PACKS = r"C:\Games\gta 6\downloads\skyrim-packs"
+SKYRIM_PACKS = r"C:\Games\XboxTitle\downloads\skyrim-packs"
 EXTRACTED_DIR = os.path.join(SKYRIM_PACKS, "_extracted")
 
 
@@ -84,7 +84,7 @@ def align_oral_head_to_shaft(actor0: dict, actor1: dict, gta_mr1: dict, gta_fr1:
         tr["bone_hash"]: tr for tr in actor1["tracks"] if isinstance(tr.get("bone_hash"), str)
     }
     for fi in range(fc):
-        f0 = H2P.eval_gta6_fk_frame(actor0, gta_mr1, fi)
+        f0 = H2P.eval_target_fk_frame(actor0, gta_mr1, fi)
         p0, q0 = f0["SKEL_Pelvis"]
         pb, pt = H2P.eval_penis_chain(H2P.v_add(p0, tuple(off0)), q0, bend_deg)
         shaft_dir = H2P.v_norm(H2P.v_sub(pt, pb))
@@ -98,7 +98,7 @@ def align_oral_head_to_shaft(actor0: dict, actor1: dict, gta_mr1: dict, gta_fr1:
             tr = tracks_by_name.get(bone_name)
             if not tr or not tr.get("rot"):
                 continue
-            f1 = H2P.eval_gta6_fk_frame(actor1, gta_fr1, fi)
+            f1 = H2P.eval_target_fk_frame(actor1, gta_fr1, fi)
             _, qh_w = f1["SKEL_Head"]
             _, qp_w = f1[parent_name]
             _, qb_w = f1[bone_name]
@@ -162,8 +162,8 @@ def build_furniture_pack(
         if gmode in ("auto", "both"):
             sf = [0, fc // 2, max(0, fc - 1)]
             sb = ("SKEL_L_Foot", "SKEL_R_Foot", "SKEL_L_Toe0", "SKEL_R_Toe0", "SKEL_L_Calf", "SKEL_R_Calf", "SKEL_Pelvis")
-            mz = min(H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)[b][0][2] for fi in sf for b in sb if b in H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi))
-            fz = min(H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)[b][0][2] for fi in sf for b in sb if b in H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi))
+            mz = min(H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)[b][0][2] for fi in sf for b in sb if b in H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi))
+            fz = min(H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)[b][0][2] for fi in sf for b in sb if b in H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi))
             gmode = "actor0" if mz <= fz else "actor1"
         off0, off1, bend_deg, align_summary = H2P.solve_stage_alignment(
             res_m["actor"], res_f["actor"], gta_mr1, gta_fr1, fc, mode, gmode
@@ -176,8 +176,8 @@ def build_furniture_pack(
 
         # For oral stages, verify head->shaft alignment and auto-fix if any stage is turned sideways (< 0.85).
         if mode == "oral":
-            f0m = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fc // 2)
-            f1m = H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fc // 2)
+            f0m = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fc // 2)
+            f1m = H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fc // 2)
             p0m, q0m = f0m["SKEL_Pelvis"]
             h1m, qh1m = f1m["SKEL_Head"]
             pb, pt = H2P.eval_penis_chain(H2P.v_add(p0m, tuple(off0)), q0m, bend_deg)
@@ -198,8 +198,8 @@ def build_furniture_pack(
             wall_bones = ("SKEL_Head", "SKEL_Spine3", "SKEL_Pelvis", "SKEL_L_Hand", "SKEL_R_Hand")
             max_y = -1e9
             for fi in (0, fc // 4, fc // 2, (3 * fc) // 4):
-                f0w = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)
-                f1w = H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)
+                f0w = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)
+                f1w = H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)
                 for bn in wall_bones:
                     if bn in f0w:
                         max_y = max(max_y, f0w[bn][0][1] + off0[1])
@@ -215,8 +215,8 @@ def build_furniture_pack(
             a0_p_max = a0_h_max = a1_p_max = a1_h_max = -1e9
             floor_min = 1e9
             for fi in (0, fc // 3, (2 * fc) // 3, max(0, fc - 1)):
-                f0c = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)
-                f1c = H2P.eval_gta6_fk_frame(res_f["actor"], gta_fr1, fi)
+                f0c = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)
+                f1c = H2P.eval_target_fk_frame(res_f["actor"], gta_fr1, fi)
                 floor_min = min(
                     floor_min,
                     f0c["SKEL_L_Foot"][0][2] + off0[2],
@@ -242,7 +242,7 @@ def build_furniture_pack(
             s_frames = (0, fc // 3, (2 * fc) // 3, max(0, fc - 1))
             px_sum = py_sum = pz_sum = 0.0
             for fi in s_frames:
-                p0_fi = H2P.eval_gta6_fk_frame(res_m["actor"], gta_mr1, fi)["SKEL_Pelvis"][0]
+                p0_fi = H2P.eval_target_fk_frame(res_m["actor"], gta_mr1, fi)["SKEL_Pelvis"][0]
                 px_sum += p0_fi[0] + off0[0]
                 py_sum += p0_fi[1] + off0[1]
                 pz_sum += p0_fi[2] + off0[2]
@@ -291,15 +291,15 @@ def build_furniture_pack(
 
 def main():
     ap = argparse.ArgumentParser(description="Build Phase 1 VISF crib furniture .panim packs")
-    ap.add_argument("--out-dir", default=r"C:\Games\gta 6\wt-visf-furniture\packs")
+    ap.add_argument("--out-dir", default=r"C:\Games\XboxTitle\wt-visf-furniture\packs")
     ap.add_argument("--only", default="", help="Optional comma-separated pack IDs to rebuild")
     args = ap.parse_args()
     only = {s.strip() for s in args.only.split(",") if s.strip()}
 
     sky_male = H2P.load_skyrim_skeleton(os.path.join(H2P.RIGS_DIR, "skyrim", "skeleton.hkx"))
     sky_female = H2P.load_skyrim_skeleton(os.path.join(H2P.RIGS_DIR, "skyrim", "skeleton_female.hkx"))
-    gta_mr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "gta6_mr1_bind.json"), "r", encoding="utf-8"))
-    gta_fr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "gta6_fr1_bind.json"), "r", encoding="utf-8"))
+    gta_mr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "target_mr1_bind.json"), "r", encoding="utf-8"))
+    gta_fr1 = json.load(open(os.path.join(H2P.RIGS_DIR, "target_fr1_bind.json"), "r", encoding="utf-8"))
 
     anub_zip = glob.glob(os.path.join(SKYRIM_PACKS, "Anub*.zip"))[0]
     nck30_zip = glob.glob(os.path.join(SKYRIM_PACKS, "NCK30*.zip"))[0]
