@@ -22,6 +22,8 @@ mod camera;
 mod escort;
 mod face;
 mod fappages;
+mod female_skin_table;
+mod flirt;
 mod furniture;
 mod furniture_catalog;
 mod gamepad;
@@ -88,6 +90,17 @@ static SCENE_TOASTS: AtomicBool = AtomicBool::new(true);
 static PACKS: OnceLock<Mutex<Vec<AnimPack>>> = OnceLock::new();
 static SELECTED_PACK: AtomicUsize = AtomicUsize::new(0);
 static SELECTED_STAGE: AtomicUsize = AtomicUsize::new(0);
+/// Which keybind block the Intimacy pause menu is showing.
+/// `0` = Keyboard & Mouse, `1` = Controller. Session-only: not written to mods.ini or intimacy-keys.ini.
+static DEVICE_VIEW: AtomicUsize = AtomicUsize::new(0);
+
+fn device_view_get() -> usize {
+    DEVICE_VIEW.load(Ordering::Relaxed).min(1)
+}
+
+fn device_view_set(index: usize) {
+    DEVICE_VIEW.store(index.min(1), Ordering::Relaxed);
+}
 static LAST_TICK_MS: AtomicU64 = AtomicU64::new(0);
 static LAST_REFRESH_MS: AtomicU64 = AtomicU64::new(0);
 static DIAG_FOLLOWUP_AT_MS: AtomicU64 = AtomicU64::new(0);
@@ -1175,6 +1188,7 @@ fn tick_frame() {
         stop_scene("mod disabled");
         bootycall::request_abort();
         escort::request_abort("mod disabled");
+        flirt::request_abort("mod disabled");
         return;
     }
 
@@ -1221,6 +1235,7 @@ fn tick_frame() {
         }
         bootycall::tick_frame(false, false, false, false, false);
         escort::tick_frame(false, false, active, false);
+        flirt::tick_frame(false, false, active);
         return;
     }
 
@@ -1377,6 +1392,7 @@ fn tick_frame() {
     let pad_twerk_toggle =
         !active && !game_paused && pad.bind_pressed_ex(gamepad::BTN_LB, gamepad::BTN_DPAD_DOWN, 0);
     escort::tick_frame(true, game_paused, active, kb_twerk_toggle || pad_twerk_toggle);
+    flirt::tick_frame(true, game_paused, active);
 
     if !active {
         let post_diag = POST_EXIT_DIAG_AT_MS.load(Ordering::Acquire);
@@ -1402,7 +1418,7 @@ fn tick_frame() {
         // 0) Fire any scheduled post-sink cigar-box modal (`ig7_crash1_10 + 6.0 s`).
         mandy_sink::poll_pending_modal();
 
-        // 1) Process any selection made on the Xbox title's native Modal Choice Dialog (works on KB+M & Controller).
+        // 1) Process any selection made on the game's native Modal Choice Dialog (works on KB+M & Controller).
         if let Some((choice, from_mission)) = native_ui::take_choice() {
             match choice {
                 native_ui::KitchenChoice::Decline => {
@@ -1422,7 +1438,7 @@ fn tick_frame() {
                     if let Some(player) = local_player_ped() {
                         if let Some(ppos) = entity_world_pos(player) {
                             let bootycall_partner = if !from_mission {
-                                bootycall::active_mandy_ped()
+                                bootycall::active_scene_partner_ped()
                                     .and_then(|ped| entity_world_pos(ped).map(|pos| (ped, pos)))
                             } else {
                                 None
@@ -1506,7 +1522,7 @@ fn tick_frame() {
         {
             if let Some(player) = local_player_ped() {
                 if let Some(ppos) = entity_world_pos(player) {
-                    let partner = bootycall::active_companion_ped()
+                    let partner = bootycall::active_scene_partner_ped()
                         .and_then(|ped| entity_world_pos(ped).map(|pos| (ped, pos)))
                         .or_else(|| find_mandy_near(player, ppos, 16.0))
                         .or_else(|| find_nearest_ped(player, ppos, 10.0));
@@ -1518,8 +1534,10 @@ fn tick_frame() {
                             mandy_sink::set_mission_paused(true);
                             native_ui::open_kitchen_choice_modal(true);
                         } else if is_lucia {
-                            let name = bootycall::active_companion_name();
+                            let name = if rva::is_jason_ped(ped) { "Jason" } else { bootycall::active_companion_name() };
                             native_ui::open_companion_crib_choice_modal(name, false, true);
+                        } else if rva::is_lucia_ped(ped) {
+                            native_ui::open_companion_crib_choice_modal("Lucia", false, false);
                         } else {
                             native_ui::open_kitchen_choice_modal(false);
                         }
@@ -1535,7 +1553,7 @@ fn tick_frame() {
         if quick_start {
             if let Some(player) = local_player_ped() {
                 if let Some(ppos) = entity_world_pos(player) {
-                    let partner = bootycall::active_companion_ped()
+                    let partner = bootycall::active_scene_partner_ped()
                         .and_then(|ped| entity_world_pos(ped).map(|pos| (ped, pos)))
                         .or_else(|| find_mandy_near(player, ppos, 14.0))
                         .or_else(|| find_nearest_ped(player, ppos, 8.0));
@@ -1948,6 +1966,23 @@ fn register_switches() {
         get: || SCENE_TOASTS.load(Ordering::Relaxed),
         set: |on| SCENE_TOASTS.store(on, Ordering::Relaxed),
     });
+    register(Switch {
+        group: "Intimacy",
+        key: "intimacy.flirt",
+        label: "Club & Street Flirting (Jason)",
+        help: "Show native Flirt prompts on women in Vice City clubs & on the streets — smooth or bold lines with real rejection odds; take her home if she's into you!",
+        get: || flirt::is_enabled(),
+        set: |on| flirt::set_enabled(on),
+    });
+    register_choice(Choice {
+        group: "Intimacy",
+        key: "intimacy.flirt_difficulty",
+        label: "Flirt Rejection Chance",
+        help: "Adjust how often club & street women reject Jason's flirting (Pester dating app matches NEVER reject).",
+        values: || flirt::FlirtDifficulty::labels().iter().map(|&s| s.to_owned()).collect(),
+        get: || flirt::difficulty_idx(),
+        set: |i| flirt::set_difficulty_idx(i),
+    });
     register_choice(Choice {
         group: "Intimacy",
         key: "intimacy.pack",
@@ -1965,6 +2000,15 @@ fn register_switches() {
             SELECTED_PACK.store(i, Ordering::Relaxed);
             SELECTED_STAGE.store(0, Ordering::Relaxed);
         },
+    });
+    register_choice(Choice {
+        group: "Intimacy",
+        key: "intimacy.device_view",
+        label: "Show Keybinds",
+        help: "Shows only keyboard & mouse binds or only controller binds. Does not change presets or intimacy-keys.ini.",
+        values: || vec!["Keyboard & Mouse".to_owned(), "Controller".to_owned()],
+        get: device_view_get,
+        set: device_view_set,
     });
     register_choice(Choice {
         group: "Intimacy",
@@ -2509,6 +2553,20 @@ pub fn install(base: usize) {
             &undress::ORIG_DESTROY_VEHICLE,
         ),
         (
+            "ReqApply (own atomic outfit allow-list)",
+            rva::RVA_REQ_APPLY,
+            rva::ENTRY_REQ_APPLY,
+            undress::hook_req_apply as *const () as usize,
+            &undress::ORIG_REQ_APPLY,
+        ),
+        (
+            "APPLY_OUTFIT (stripped scene actor anti-redress guard)",
+            rva::RVA_APPLY_OUTFIT,
+            rva::ENTRY_APPLY_OUTFIT,
+            undress::hook_apply_outfit as *const () as usize,
+            &undress::ORIG_APPLY_OUTFIT,
+        ),
+        (
             "RVA_UNLOCK (standalone script pump)",
             RVA_UNLOCK,
             ENTRY_UNLOCK,
@@ -2768,6 +2826,24 @@ mod anchor_filter_tests {
         assert_eq!(step_stage_across_packs(&multi, 0, 0, None, -1), Some((3, 11, 3, 3)));
         // Single matching couch pack wraps within itself
         assert_eq!(step_stage_across_packs(&multi, 2, 9, Some("couch"), 1), Some((2, 0, 1, 1)));
+    }
+}
+
+#[cfg(test)]
+mod device_view_tests {
+    use super::{device_view_get, device_view_set, DEVICE_VIEW};
+    use std::sync::atomic::Ordering;
+
+    #[test]
+    fn device_view_clamps_to_keyboard_or_controller() {
+        DEVICE_VIEW.store(0, Ordering::Relaxed);
+        assert_eq!(device_view_get(), 0);
+        device_view_set(1);
+        assert_eq!(device_view_get(), 1);
+        device_view_set(4);
+        assert_eq!(device_view_get(), 1);
+        device_view_set(0);
+        assert_eq!(device_view_get(), 0);
     }
 }
 

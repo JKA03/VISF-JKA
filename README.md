@@ -1,6 +1,6 @@
 # VISF — VI Sex Framework (WIP)
 
-> **Work In Progress (WIP):** VISF is under active development. The current release supports **BOTH playable protagonists (Jason & Lucia — including Character-Swapped Mandy & Vicki)**, **Real Crib Furniture** across **15 safehouses** (beds, couches, chairs, tables, and kitchen counters), **Public & Alley Walls** anywhere in Leonida, **Parked Car Sex & Open Pickup Truck Beds**, **Pester** (20 women for Jason / 12 men for Lucia), **Fappages** (10 female escorts for Jason / 10 male escorts for Lucia), **Contacts & WhatUp!** (Mandy for Jason / 6 story males for Lucia), and **135 paired animations across 14 drop-in `.panim` packs**. **More partners, story hooks, animation packs, and customization options will be added in future updates.**
+> **Work In Progress (WIP):** VISF is under active development. The current release supports **BOTH playable protagonists (Jason & Lucia — including Jason ↔ Lucia mutual intimacy & Character-Swapped Mandy & Vicki)**, **Club & Street Flirting ("Rizz")** with native rejection odds, **Real Crib Furniture** across **15 safehouses** (beds, couches, chairs, tables, and kitchen counters), **Public & Alley Walls** anywhere in Leonida, **Parked Car Sex & Open Pickup Truck Beds**, **Pester** (**50 women** with AI portraits for Jason / 12 men for Lucia), **Fappages** (10 female escorts for Jason / 10 male escorts for Lucia), **Contacts & WhatUp!** (Mandy & Lucia for Jason / 6 story males for Lucia), and **135 paired animations across 14 drop-in `.panim` packs**. **More partners, story hooks, animation packs, and customization options will be added in future updates.**
 >
 > **Compatibility Warning:** While VISF is in WIP, running it alongside other mods may potentially cause bugs or conflicts. If you run into unexpected behavior, test VISF standalone or disable other mods in **Pause Menu → Mod Settings**.
 
@@ -11,7 +11,15 @@
 
 ---
 
-## Current Features (v0.1.11-wip)
+## Current Features (v0.1.12-wip)
+
+- **Jason ↔ Lucia Mutual Intimacy (Direct In-Person + WhatUp! Contact):**
+  - Walk up to live **Lucia** (as Jason) or **Jason** (as Lucia) anywhere in free-roam — inside safehouses, at furniture, or near parked cars/walls — for immediate native **`Use <Furniture/Car/Wall> with Lucia/Jason`** and **`Spend Time With Lucia/Jason`** prompts.
+  - Also adds **Lucia** to Jason's native **Contacts** & **WhatUp!** apps with anti-clone live protagonist adoption and `APPLY_OUTFIT` anti-redress protection so NPC Lucia/Jason stay cleanly stripped with zero flashing clothes and restore their exact original outfit on exit.
+
+- **Club & Street Flirting ("Rizz") with Native Rejection Odds & Outdoor Dismissal (Free-Roam as Jason):**
+  - Approach any adult female NPC inside Vice City clubs or out on the streets for a native **`Flirt`** prompt (`[Y / E]`), opening a native 3-choice modal (**Smooth Talk** / **Ask Her Back to Your Place** / **Never Mind**) with native ambient speech lines and realistic acceptance/rejection odds (higher in clubs than on the street).
+  - Accepted NPCs join your native `CPedGroup`, auto-match exact skin-tone nipples, areolas, and whitelisted `fr1` genitals via a 613-entry female head skin-tone table, work with all crib furniture, walls, cars, and pickup truck beds, and can be dismissed anywhere (indoors or outdoors) via native **`Send <Name> Home`**.
 
 - **[EXTREME WIP] Lucia Street Escort, Stripper Pole Dancing & Street Twerk (Lucia, Mandy & Vicki):**
   - > **EXTREME WIP:** This new female-side solicitation, pole dancing, and street-client section is an **early experimental work in progress** — it works end-to-end, but still has animation quirks (such as occasional front-seat clipping in smaller cars and pole moves still being tuned).
@@ -56,8 +64,8 @@
   - **Parked Car Sex & Open Pickup Truck Beds:** Stop completely in any parked car with your companion for **`[X / G]` Use Front Seat** and **`[B]` Use Backseat** (sedans/SUVs/vans) or **`[B]` Use Truck Bed** (open-bed pickup trucks, using full Bed poses right on top of the truck bed) — keeping **`[Y]`** 100% free to enter/exit vehicles. On foot beside a parked vehicle, press **`[X / G]`** for **`Use Car Hood`**, **`Use Car Trunk`**, **`Use Truck Bed`**, or **`Use Car Side`**.
 - **Pester — native in-game Dating App / Tinder Parody (Free-Roam as Jason):**
   - Injects a native **`Pester`** app tile (with custom glossy coral/pink Tinder-flame icon) & home screen banner onto Jason's smartphone alongside **Fappages** and **WhatUp!**, using the game's actual `app_dating` (`UiDatingApp`) DataModel and screens.
-  - Swipe through **20 curated Vice City women** (17 diverse Gym & Workout women + 3 Ocean Beach bikini women — *Valeria, Imani, Kira, Chloe, Brianna, Camila, Bailey, Kat, Andy, Priya, Mei, Elena, Nia, Sofia, Gabriela, Skylar, Tasha, Zoe, Monique, Aanya*) with custom photorealistic `512×1024` Vice City profile photos, bios, and real Vice City pickup locations (*Ajax Gym, Venus Fitness, Zenith Gym, Dynamix Fitness, Ocean Beach*).
-  - **Dislike** loops seamlessly through all 20 profiles without ever removing anyone (so a misclick never loses a match); **Like** opens the game's native **"IT'S A MATCH!"** screen (`SCRN_App_Dating_Match`) with Jason's avatar alongside her photo and a native **`Message <Name> on WhatUp!`** prompt.
+  - Swipe through **50 curated unique Vice City women** (17 Gym & Workout + 3 Ocean Beach bikini + **14 Day Release** `bil_fun` + **16 Vice City Club & Nightlife** women, zero duplicates with Fappages) with custom photorealistic `512×1024` Vice City profile photos, bios, and real Vice City pickup locations (*Ajax Gym, Venus Fitness, Zenith Gym, Dynamix Fitness, Ocean Beach, Jack of Hearts, Delights, Vice City nightlife spots*).
+  - **Dislike** loops seamlessly through all 50 profiles without ever removing anyone (0% rejections on Pester); **Like** opens the game's native **"IT'S A MATCH!"** screen (`SCRN_App_Dating_Match`) with Jason's avatar alongside her photo and a native **`Message <Name> on WhatUp!`** prompt.
   - **Free (`$0`) WhatUp! meetup handoff** dispatches her real in-game 3D ped (`model_key` + gym/beach `outfit_id`) to meet at her Vice City gym/beach or walk right up to Jason's crib, complete with skin-tone-matched nipples, areolas, and whitelisted `FEM_GENITALS`.
 - **Fappages — Native Smartphone Backpages Parody App (Free-Roam as Jason):**
   - Injects a native **`Fappages`** app tile (with custom neon magenta/violet `"FP"` + heart icon) & banner onto Jason's smartphone home screen with full keyboard, mouse, and controller support.
@@ -78,12 +86,12 @@
 
 Both texture patches modify **only** specific unused/target chunks inside your own local the Xbox title files, automatically save a `.bbc-orig` backup, and can be restored to 100% stock in 1 click at any time.
 
-### 1. Pester & Fappages UI Art Patch (20 AI Profile Portraits + Custom Phone App Icons)
-- stock game `data\ttdb\ui\ttdb_ui.ttpf` does not ship Pester's 20 custom AI profile portraits or the custom circular Pester (flame) and Fappages (`"FP"`) home screen icons.
-- Run **`Pester-UI-Patcher.exe`** (from **[Releases](../../releases)**) — **or** inside **[BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases)** (`v0.3.16+`), open **Mods → VISF (VI Sex Framework — WIP)** and click **Apply Pester & Fappages UI Art Patch**:
+### 1. Pester & Fappages UI Art Patch (50 AI Profile Portraits + Custom Phone App Icons)
+- stock game `data\ttdb\ui\ttdb_ui.ttpf` does not ship Pester's 50 custom AI profile portraits or the custom circular Pester (flame) and Fappages (`"FP"`) home screen icons.
+- Run **`Pester-UI-Patcher.exe`** (`v0.2.0` from **[Releases](../../releases)**) — **or** inside **[BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases)** (`v0.3.41+`), open **Mods → VISF (VI Sex Framework — WIP)** and click **Apply Pester & Fappages UI Art Patch**:
   1. Close the Xbox title / VODKA / LARP first.
-  2. Click **Apply** (takes ~0.4 seconds).
-  3. Backs up your original file to `data\ttdb\ui\ttdb_ui.ttpf.bbc-orig`, patches **only** 22 unused slots (20 unused collectible card-back slots + `APP_ICON_CRYPTO` + `APP_ICON_GROUP_MESSENGER`), and verifies the patched output. Click **Restore** anytime to go back to 100% stock.
+  2. Click **Apply** (takes ~0.5 seconds; upgrades cleanly from stock or v1 22-slot installs).
+  3. Backs up your original file to `data\ttdb\ui\ttdb_ui.ttpf.bbc-orig`, patches **only** 52 unused slots (50 unused collectible card-back slots + `APP_ICON_CRYPTO` + `APP_ICON_GROUP_MESSENGER`), and verifies the patched output. Click **Restore** anytime to go back to 100% stock.
 - *Without this patch, Pester and Fappages still function without crashing, but show stock placeholder card-backs and unused stock app icons.*
 
 ### 2. Mandy Complete Body Setup (Areolas + Nipples + Skin-Tone-Matched Vagina — Required for BOTH VISF & VICBBE)
@@ -106,11 +114,11 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 
 ### Option 2: Standalone Manual Install (VISF Only — Zero Other Mods)
 
-1. Download **`VISF-v0.1.11-wip.zip`**, **`Pester-UI-Patcher.exe`**, and **`Mandy-Areola-Patcher.exe`** from **[VISF Releases](../../releases)**.
-2. Extract **`VISF-v0.1.11-wip.zip`** into your compatibility layer folder:
+1. Download **`VISF-v0.1.12-wip.zip`**, **`Pester-UI-Patcher.exe`**, and **`Mandy-Areola-Patcher.exe`** from **[VISF Releases](../../releases)**.
+2. Extract **`VISF-v0.1.12-wip.zip`** into your compatibility layer folder:
    - **VODKA (flat layout):** place `xinput1_4.dll` and `bbc_mods.dll` next to `vodka.exe` in your VODKA root folder, and keep `mods\intimacy\packs\...` in the VODKA root folder (or use **BBC Mod Manager** to install automatically).
    - **LARP:** extract directly into your LARP root folder (`bin\xinput1_4.dll`, `bin\bbc_mods.dll`, `mods\intimacy\packs\...` — never replaces `bin\larp.exe`).
-3. Run **`Pester-UI-Patcher.exe`** once (for Pester's 20 AI portraits + custom Pester & Fappages phone icons) and **`Mandy-Areola-Patcher.exe`** once (for Mandy's matching chest areolas).
+3. Run **`Pester-UI-Patcher.exe`** once (for Pester's 50 AI portraits + custom Pester & Fappages phone icons) and **`Mandy-Areola-Patcher.exe`** once (for Mandy's matching chest areolas).
 4. Launch the Xbox title, open **Pause Menu → Mod Settings → Intimacy**, and toggle **Intimacy Framework** ON (or set `intimacy.enabled=1` in `mods.ini`).
 
 ---
