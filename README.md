@@ -1,6 +1,6 @@
 # VISF — VI Sex Framework (WIP)
 
-> **Work In Progress (WIP):** VISF is under active development. The current release supports **BOTH playable protagonists (Jason & Lucia — including Jason ↔ Lucia mutual intimacy & Character-Swapped Mandy & Vicki)**, **Club & Street Flirting ("Rizz")** with native rejection odds, **Real Crib Furniture** across **15 safehouses** (beds, couches, chairs, tables, and kitchen counters), **Public & Alley Walls** anywhere in Leonida, **Parked Car Sex & Open Pickup Truck Beds**, **Pester** (**50 women** with AI portraits for Jason / 12 men for Lucia), **Fappages** (10 female escorts for Jason / 10 male escorts for Lucia), **Contacts & WhatUp!** (Mandy & Lucia for Jason / 6 story males for Lucia), and **135 paired animations across 14 drop-in `.panim` packs**. **More partners, story hooks, animation packs, and customization options will be added in future updates.**
+> **Work In Progress (WIP):** VISF is under active development. The current release supports **BOTH playable protagonists (Jason & Lucia — including Jason ↔ Lucia mutual intimacy & Character-Swapped Mandy & Vicki)**, the **Native Jack of Hearts Strip Club Job** (clock-in, solid stage unlock, real brass pole snapping with 9 grounded pole moves, off-stage tipping patrons, and fade-to-black 2F VIP booth private dances + VISF happy endings), **Club & Street Flirting ("Rizz")** with native rejection odds, **Real Crib Furniture** across **15 safehouses** (beds, couches, chairs, tables, and kitchen counters), **Public & Alley Walls** anywhere in Leonida, **Parked Car Sex & Open Pickup Truck Beds**, **Pester** (**50 women** with AI portraits for Jason / 12 men for Lucia), **Fappages** (10 female escorts for Jason / 10 male escorts for Lucia), **Contacts & WhatUp!** (Mandy & Lucia for Jason / 6 story males for Lucia), and **135 paired animations across 14 drop-in `.panim` packs**. **More partners, story hooks, animation packs, and customization options will be added in future updates.**
 >
 > **Compatibility Warning:** While VISF is in WIP, running it alongside other mods may potentially cause bugs or conflicts. If you run into unexpected behavior, test VISF standalone or disable other mods in **Pause Menu → Mod Settings**.
 
@@ -11,7 +11,16 @@
 
 ---
 
-## Current Features (v0.1.12-wip)
+## Current Features (v0.1.13-wip)
+
+- **Native Jack of Hearts Strip Club Job (Lucia, Mandy & Vicki):**
+  - **Clock-In & Outfit Choice:** Walk inside **Jack of Hearts** as Lucia (including Character-Swapped Mandy & Vicki) to clock in via a native 3-choice modal (**Put on Work Outfit** / **Keep Current Outfit** / **Not Now**), automatically clearing ambient stage pole dancers for your shift and restoring your original outfit cleanly on clock-out.
+  - **Solid Standable & Jumpable Stage + Real Brass Pole Snapping:** Unlocks the main Jack of Hearts stage as a solid standable/jumpable surface (`ProcessPedBlockingVolumePushOut`, `IsJumpOrClimbBlocked`, `IsPosInRestrictedClimbZone`, and `VolumeLock` stage jump/climb bits), probes and caches the real physical brass pole cylinders (`<= 0.060 m` radius) and stage deck height, selects an open-deck approach yaw from any starting angle, and runs **9 grounded native flat-stage pole loops** (`[Y / E]` Dance / Next Move, `[X / G]` Strip Top → Strip Naked → Restore, `[B]` Stop) with zero floating or floor clipping.
+  - **Off-Stage Patrons & Native 3D Cash Tips:** Nearby male patrons gather around the stage perimeter (staying off the stage deck), cheer, toss native 3D `anm_paper` flying dollar bills, and credit real persisted cash tips straight into Lucia's wallet.
+  - **Private Dances & VISF Happy Endings (2F VIP Booths):** Offer a **Private Dance** to any patron on shift for an immersive fade-to-black teleport to a real Jack of Hearts 2F VIP booth with seated patron, native lap-dance loop, optional **Happy Ending** upsell jumping straight into a full VISF paired scene, and a clean **`Leave Private Booth`** fade-back return to where you were last standing.
+
+- **Car Sex Refinements (Front Seat, Backseat & Car Hood):**
+  - Fixed **Car Hood** alignment so Lucia positions cleanly on top of the vehicle hood, and re-calibrated seated driver placement and per-vehicle roof/windshield/backseat clearance so heads and limbs stay cleanly inside smaller cabins and backseats.
 
 - **Jason ↔ Lucia Mutual Intimacy (Direct In-Person + WhatUp! Contact):**
   - Walk up to live **Lucia** (as Jason) or **Jason** (as Lucia) anywhere in free-roam — inside safehouses, at furniture, or near parked cars/walls — for immediate native **`Use <Furniture/Car/Wall> with Lucia/Jason`** and **`Spend Time With Lucia/Jason`** prompts.
@@ -21,9 +30,8 @@
   - Approach any adult female NPC inside Vice City clubs or out on the streets for a native **`Flirt`** prompt (`[Y / E]`), opening a native 3-choice modal (**Smooth Talk** / **Ask Her Back to Your Place** / **Never Mind**) with native ambient speech lines and realistic acceptance/rejection odds (higher in clubs than on the street).
   - Accepted NPCs join your native `CPedGroup`, auto-match exact skin-tone nipples, areolas, and whitelisted `fr1` genitals via a 613-entry female head skin-tone table, work with all crib furniture, walls, cars, and pickup truck beds, and can be dismissed anywhere (indoors or outdoors) via native **`Send <Name> Home`**.
 
-- **[EXTREME WIP] Lucia Street Escort, Stripper Pole Dancing & Street Twerk (Lucia, Mandy & Vicki):**
-  - > **EXTREME WIP:** This new female-side solicitation, pole dancing, and street-client section is an **early experimental work in progress** — it works end-to-end, but still has animation quirks (such as occasional front-seat clipping in smaller cars and pole moves still being tuned).
-  - **Native Stripper Pole Dancing:** Walk up to real stripper poles (including Lucia's apartment pole) for native `CUiPrompt` controls (`[Y / E]` Dance / Next Move, `[X / G]` Strip Top / Strip Naked / Restore, `[B]` Stop) with VI CBBE & jiggle physics.
+- **Lucia Street Escort, Stripper Pole Dancing & Street Twerk (Lucia, Mandy & Vicki):**
+  - **Native Stripper Pole Dancing:** Walk up to real stripper poles (including Jack of Hearts stage poles on shift and Lucia's apartment pole) for native `CUiPrompt` controls (`[Y / E]` Dance / Next Move, `[X / G]` Strip Top / Strip Naked / Restore, `[B]` Stop) with VI CBBE & jiggle physics.
   - **Street Twerk & Paid Client Pickups:** Press **`T`** (KB) or **`LB + D-Pad Down`** (Controller) outdoors to twerk and attract a male driver. He pulls over, exits, walks up to negotiate (**`$200`** Keep Outfit / **`$350`** Nude via the game's native choice modal), waits for you to board passenger via **`[Y / E]`**, and drives you to a secluded spot (or pull over early via **`[X / G]`** *Tell Client to Park Here*).
   - **Secluded-Spot Car, Hood, Wall & Street Sessions + Real Payout:** Once parked at the secluded spot, start inside the car (**`[X / G]`** Front Seat, **`[B]`** Backseat / Truck Bed) **or** step out of the car so he follows you on foot (`CPedGroup`) for paid **Car Hood / Trunk / Truck Bed / Side**, **Wall**, or open **Street** scenes (`[Y / E]`), crediting real persisted cash (`+$200` / `+$350`) on completion.
 
@@ -88,7 +96,7 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 
 ### 1. Pester & Fappages UI Art Patch (50 AI Profile Portraits + Custom Phone App Icons)
 - stock game `data\ttdb\ui\ttdb_ui.ttpf` does not ship Pester's 50 custom AI profile portraits or the custom circular Pester (flame) and Fappages (`"FP"`) home screen icons.
-- Run **`Pester-UI-Patcher.exe`** (`v0.2.0` from **[Releases](../../releases)**) — **or** inside **[BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases)** (`v0.3.41+`), open **Mods → VISF (VI Sex Framework — WIP)** and click **Apply Pester & Fappages UI Art Patch**:
+- Run **`Pester-UI-Patcher.exe`** (`v0.2.0` from **[Releases](../../releases)**) — **or** inside **[BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases)** (`v0.3.42+`), open **Mods → VISF (VI Sex Framework — WIP)** and click **Apply Pester & Fappages UI Art Patch**:
   1. Close the Xbox title / VODKA / LARP first.
   2. Click **Apply** (takes ~0.5 seconds; upgrades cleanly from stock or v1 22-slot installs).
   3. Backs up your original file to `data\ttdb\ui\ttdb_ui.ttpf.bbc-orig`, patches **only** 52 unused slots (50 unused collectible card-back slots + `APP_ICON_CRYPTO` + `APP_ICON_GROUP_MESSENGER`), and verifies the patched output. Click **Restore** anytime to go back to 100% stock.
@@ -114,8 +122,8 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 
 ### Option 2: Standalone Manual Install (VISF Only — Zero Other Mods)
 
-1. Download **`VISF-v0.1.12-wip.zip`**, **`Pester-UI-Patcher.exe`**, and **`Mandy-Areola-Patcher.exe`** from **[VISF Releases](../../releases)**.
-2. Extract **`VISF-v0.1.12-wip.zip`** into your compatibility layer folder:
+1. Download **`VISF-v0.1.13-wip.zip`**, **`Pester-UI-Patcher.exe`**, and **`Mandy-Areola-Patcher.exe`** from **[VISF Releases](../../releases)**.
+2. Extract **`VISF-v0.1.13-wip.zip`** into your compatibility layer folder:
    - **VODKA (flat layout):** place `xinput1_4.dll` and `bbc_mods.dll` next to `vodka.exe` in your VODKA root folder, and keep `mods\intimacy\packs\...` in the VODKA root folder (or use **BBC Mod Manager** to install automatically).
    - **LARP:** extract directly into your LARP root folder (`bin\xinput1_4.dll`, `bin\bbc_mods.dll`, `mods\intimacy\packs\...` — never replaces `bin\larp.exe`).
 3. Run **`Pester-UI-Patcher.exe`** once (for Pester's 50 AI portraits + custom Pester & Fappages phone icons) and **`Mandy-Areola-Patcher.exe`** once (for Mandy's matching chest areolas).
@@ -127,8 +135,9 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 
 | Action | Keyboard | Controller |
 | --- | --- | --- |
-| **[EXTREME WIP]** Lucia Street Twerk (Attract Client) | `T` (on foot as Lucia/Mandy/Vicki) | `LB + D-Pad Down` |
-| **[EXTREME WIP]** Stripper Pole / Street Client Prompts | Native `CUiPrompt` (`E` / `G` / `B`) | Native `CUiPrompt` (`Y` / `X` / `B`) |
+| Jack of Hearts Strip Club Shift (Clock In / Stage Pole / Private Dance / VIP Booth) | Native `CUiPrompt` (`E` / `G` / `B`) & Choice Modal | Native `CUiPrompt` (`Y` / `X` / `B`) & Choice Modal |
+| Lucia Street Twerk (Attract Client) | `T` (on foot as Lucia/Mandy/Vicki) | `LB + D-Pad Down` |
+| Stripper Pole / Street Client Prompts | Native `CUiPrompt` (`E` / `G` / `B`) | Native `CUiPrompt` (`Y` / `X` / `B`) |
 | Open Pester / Fappages / WhatUp! | Phone controls (`Up` → select tile) | Phone controls (`D-Pad Up` → select tile) |
 | Pester Swipe (Like / Dislike / Back) | Native on-screen hotkeys (`Enter` / `Backspace` / arrows) | Native on-screen buttons (`A` / `X` / `B`) |
 | Start with Partner at Safehouse / Crib Furniture / Public Wall | Prompt key (`E` / `F` per `controls.ini`) | `Y` (on foot near partner/furniture/wall) |
