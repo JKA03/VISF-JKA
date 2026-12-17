@@ -1,5 +1,14 @@
 # VISF Changelog
 
+## v0.1.15-wip (2026-12-17)
+- **Native Stripper Pole Dance Overhaul (13 Verified Native Moves + Lucia's Own Pole Practice):**
+  - Replaced legacy misaligned pole animations with **13 native GTA 6 stripper pole moves** (`joh@pole_dancer`, `club_joh_vip_pole_dancer`, `delights@pole_dancer`, `ambient@scenarios@prop@stripperpole`) anchored natively via `TASK_SCRIPTED_ANIMATION` (`ANIM_FLAG_EXTRACT_INITIAL_OFFSET` + clip mover extraction) so hands, legs, and feet grip the brass pole cleanly with zero clipping or floating.
+  - Added **Lucia's native pole-practice routine** (`scripted@safehouse@vig@ch3@ig1_stripper_pole_interaction` / `pole_dance_practice_lucia`) with exact triangulated scene-origin pole alignment working on both apartment poles and Jack of Hearts club stages.
+- **Native `camScriptDirector` Third-Person Pole Orbit Camera:**
+  - Added a dedicated native `DEFAULT_SCRIPTED_CAMERA` (`0x0192_86A9`) third-person orbit camera during pole dancing, preventing `camFollowPedCamera` / `camCollision` from zooming in on low nightclub stage canopies or triggering near-camera ped alpha flashing during high pole climbs.
+  - Initializes smoothly at your current viewing angle and natural indoor third-person distance (`1.55–1.95 m`, `44°–48°` FOV), supports 360° orbit + zoom on **Controller** (Right Stick + `LT`/`RT`) and **KB+M** (Mouse + Scroll Wheel), clamps cleanly below overhead canopies while stepping past brass poles, yields on First-Person toggle, and eases back cleanly on dismount.
+- **Live-verified in-game** on **VODKA** (`103/103` unit tests passing).
+
 ## v0.1.14-wip (2026-12-17)
 - **Live Body-Shape Morph Preservation During Scenes (Fixes #16):**
   - Preserves live VICBBE / OBody bone-sculpt body-shape morphs (breasts, butt, hips, waist, torso, thighs, calves, and male Actor 0 proportions) throughout every VISF paired animation, breast physics, and butt physics pass with zero per-frame heap allocation and a single lock per pass.
