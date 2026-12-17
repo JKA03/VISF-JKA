@@ -1685,7 +1685,12 @@ pub fn item_def_exists(item: u32) -> bool {
 /// `0x5091e86de6196bc3` with an unstreamed hash `0x40e7319fd21fc0a5`), while `@123e010` escorts
 /// stream `@123e010` cleanly so their `v2`/`v4` genital variants (`0x9D90_363B` / `0xC152_FDC0`)
 /// and exact skin-tone diffuses are resident.
-pub fn preload_mandy_nude_files(target_ped: usize, is_mandy: bool, genitals_item: u32) {
+pub fn preload_mandy_nude_files(
+    target_ped: usize,
+    is_mandy: bool,
+    genitals_item: u32,
+    need_stage_lingerie: bool,
+) {
     let b = base();
     if b == 0 {
         return;
@@ -1697,7 +1702,9 @@ pub fn preload_mandy_nude_files(target_ped: usize, is_mandy: bool, genitals_item
         tracing::warn!("intimacy: could not resolve target model number for nude file preload");
         return;
     };
-    let need_vicki = is_mandy || genitals_item == crate::undress::ITEM_GENITALS_VICKI_TAN;
+    let need_vicki = is_mandy
+        || need_stage_lingerie
+        || genitals_item == crate::undress::ITEM_GENITALS_VICKI_TAN;
     let need_vicki_genitals = genitals_item == crate::undress::ITEM_GENITALS_VICKI_TAN;
     let need_all_tones = !is_mandy
         && matches!(
@@ -3685,6 +3692,24 @@ pub unsafe fn configure_companion_ped_locked(ped: usize, enable_event_block: boo
     let block_ok = unsafe { set_ped_blocking_non_temp_events_locked(ped, enable_event_block) };
     let after = ped_relationship_group_hash(ped).unwrap_or(0);
     (before, after, block_ok)
+}
+
+/// Reverses `configure_companion_ped_locked` when a companion/flirted world ped is dismissed:
+/// 1) clears `PED_CONFIG_FLAG_PLAYER_ALLY_COMPANION` (`222`),
+/// 2) clears persistent `BlockNonTemporaryEvents` so normal ambient AI resumes,
+/// 3) restores `ped`'s original `CRelationshipGroup` (both current & default) if known.
+/// Must run on script thread under `RVA_NATIVES_LOCK`.
+pub unsafe fn unconfigure_companion_ped_locked(ped: usize, restore_rel_hash: Option<u32>) {
+    if !is_ped_live(ped) || local_player_ped() == Some(ped) {
+        return;
+    }
+    unsafe {
+        let _ = set_ped_config_flag_locked(ped, PED_CONFIG_FLAG_PLAYER_ALLY_COMPANION, false);
+        let _ = set_ped_blocking_non_temp_events_locked(ped, false);
+        if let Some(rel) = restore_rel_hash.filter(|&h| h != 0 && h != REL_PLAYER_ALLY_HASH) {
+            let _ = set_ped_relationship_group_hash_locked(ped, rel, true);
+        }
+    }
 }
 
 /// Applies the game's native Taxi/RydeMe neutral driver treatment (`d2601e252151e04b`) to a street escort

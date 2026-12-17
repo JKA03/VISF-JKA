@@ -1,5 +1,13 @@
 # VISF Changelog
 
+## v0.1.14-wip (2026-12-17)
+- **Live Body-Shape Morph Preservation During Scenes (Fixes #16):**
+  - Preserves live VICBBE / OBody bone-sculpt body-shape morphs (breasts, butt, hips, waist, torso, thighs, calves, and male Actor 0 proportions) throughout every VISF paired animation, breast physics, and butt physics pass with zero per-frame heap allocation and a single lock per pass.
+- **Apartment Pole, VIP Lap Dance, Clipping, Gamepad & Club Prompt Fixes (Fixes #50):**
+  - Fixed apartment stripper pole grounding, 2F VIP lap dance alignment, paired arm-through-torso clipping, gamepad movement controls, Jack of Hearts Stage Lingerie outfit application, and Jason's stuck club clock-in prompt.
+  - Fixed Jack of Hearts `[Y]` clock-in prompt firing outside the club and fixed Flirt/Companion dismissal with a new **Dismiss All Followers** option.
+- **Live-verified in-game** on **VODKA** (`101/101` unit tests passing).
+
 ## v0.1.13-wip (2026-12-16)
 - **NEW — Native Jack of Hearts Strip Club Job (Lucia, Mandy & Vicki):**
   - **Clock-In & Outfit Choice:** Walk inside **Jack of Hearts** as Lucia (including Character-Swapped Mandy & Vicki) to clock in via a native 3-choice modal (**Put on Work Outfit** / **Keep Current Outfit** / **Not Now**), automatically clearing ambient stage pole dancers for the shift and restoring your original outfit cleanly on clock-out.

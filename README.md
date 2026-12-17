@@ -11,7 +11,7 @@
 
 ---
 
-## Current Features (v0.1.13-wip)
+## Current Features (v0.1.14-wip)
 
 - **Native Jack of Hearts Strip Club Job (Lucia, Mandy & Vicki):**
   - **Clock-In & Outfit Choice:** Walk inside **Jack of Hearts** as Lucia (including Character-Swapped Mandy & Vicki) to clock in via a native 3-choice modal (**Put on Work Outfit** / **Keep Current Outfit** / **Not Now**), automatically clearing ambient stage pole dancers for your shift and restoring your original outfit cleanly on clock-out.
