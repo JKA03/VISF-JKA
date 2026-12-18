@@ -1,5 +1,15 @@
 # VISF Changelog
 
+## v0.1.16-wip (2026-12-18)
+- **Animation Clipping & Hand-Placement Polish (Keyframes + Live Alignment):**
+  - Directly baked smooth, periodic, loop-safe `.panim` keyframe adjustments across all `14` packs (`135` stages), with full per-stage clipping and hand-placement refinement focused on **`mandy_bedroom_core`** (eliminating self wrist-through-shin/ankle clipping in `04_missionary_fast` and `02_kneel_oral`, fixing hip/thumb hand placement in `08_doggystyle_slow` and `09_doggystyle_fast`, keeping hands at hip height in `06_cowgirl`, reducing foot-on-bicep clipping in `07_reverse_cowgirl`, refining upper-back/shoulder hand placement in `01_kiss_foreplay`, and improving leg/hand cradling in `10_spooning` and `11_standing_face`).
+  - Calibrated oral shaft lock to the exact measured `sixng-core` lip midpoint (`(-0.019, +0.098, 0.0)` in `SKEL_Head`) so kneeling oral aligns centered on the lips instead of drifting into the cheek/nose.
+  - Added contact-preserving VI CBBE / OBody body-morph separation caps (`Oral 1.2 cm`, `Vaginal/Anal 3.2 cm`, `Foreplay 4.0 cm`, `Straddle Z 2.8 cm`), distal penis depth/tuck clamping, smooth `WorldProbe` scene camera wall/furniture collision clamping, wall/car-side back-plane clearance, and a Pause Menu toggle (**Auto Size & Clip Alignment**), while removing aggressive per-frame arm/leg flinging so baked keyframes play smoothly with zero shoulder twisting.
+  - Includes the `scrThread::UpdateAll` (`tid == 0`) barrier fix for dance/twerk task clearing (`Fixes fxceless/bbc-mods#63`).
+- **Honest WIP Note — Remaining Animation Packs Still To Be Polished:**
+  - **Not all animation packs and clipping / hand misplacement issues are fixed yet.** While `mandy_bedroom_core` received full per-stage refinement and all 14 packs received a smooth baseline keyframe pass, several other packs (extra bed, couch, chair, table, car, wall, and Lucia packs) have **not** yet been individually audited and polished per stage and can still show clipping or hand misplacement. Those remaining packs will be tackled in follow-up updates.
+- **Live-verified in-game** on **VODKA** (`111/111` unit tests passing).
+
 ## v0.1.15-wip (2026-12-17)
 - **Native Stripper Pole Dance Overhaul (13 Verified Native Moves + Lucia's Own Pole Practice):**
   - Replaced legacy misaligned pole animations with **13 native GTA 6 stripper pole moves** (`joh@pole_dancer`, `club_joh_vip_pole_dancer`, `delights@pole_dancer`, `ambient@scenarios@prop@stripperpole`) anchored natively via `TASK_SCRIPTED_ANIMATION` (`ANIM_FLAG_EXTRACT_INITIAL_OFFSET` + clip mover extraction) so hands, legs, and feet grip the brass pole cleanly with zero clipping or floating.
