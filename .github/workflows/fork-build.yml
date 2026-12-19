@@ -1,0 +1,35 @@
+# [fork change] Builds the VISF DLL and the VISE bridge plugin on Windows and uploads both
+# as a downloadable artifact. Run it from the Actions tab ("Run workflow") or by pushing.
+name: Fork build (VISF + VISE bridge)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [vise-compat]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: letilav0/VISE
+          path: VISE
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test VISF core (intimacy)
+        run: cargo test --lib --manifest-path mods/intimacy/Cargo.toml
+      - name: Build VISF payload (bbc_mods.dll)
+        run: cargo build --release --manifest-path payload/Cargo.toml
+      - name: Build VISE bridge (visf-vise-bridge.asi)
+        run: |
+          cmake -S tools/visf-vise-bridge -B build-bridge -A x64 -DVISE_SDK_INCLUDE_DIR="${{ github.workspace }}/VISE/sdk/include"
+          cmake --build build-bridge --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visf-vise-compat
+          path: |
+            **/release/bbc_mods.dll
+            build-bridge/modules/Release/visf-vise-bridge.asi
+            FORK_CHANGES.md
+          if-no-files-found: error

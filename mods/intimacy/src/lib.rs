@@ -40,6 +40,7 @@ mod rva;
 mod skeleton;
 mod strip_club;
 mod undress;
+mod vise_compat; // [fork change]
 
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Mutex, OnceLock};
@@ -1223,6 +1224,7 @@ pub(crate) fn start_escort_scene(
 /// Runs once per frame from the `PropagateFrame` camera tick.
 fn tick_frame() {
     let now = now_ms();
+    vise_compat::check_bridge(now); // [fork change]
     let prev = LAST_TICK_MS.swap(now, Ordering::Relaxed);
     let dt = if prev == 0 { 0.016 } else { ((now.saturating_sub(prev)) as f32 / 1000.0).clamp(0.001, 0.1) };
 
@@ -2552,6 +2554,11 @@ fn register_switches() {
 }
 
 /// Installs the Intimacy Framework hooks before the title starts.
+/// [fork change] Called by the payload's `visf_vise_bridge_tick` export (VISE bridge plugin).
+pub fn vise_bridge_tick() {
+    vise_compat::bridge_tick();
+}
+
 pub fn install(base: usize) {
     let _ = START_INSTANT.set(Instant::now());
     keybinds::init();
@@ -2885,6 +2892,11 @@ pub fn install(base: usize) {
 
     let mut placed = 0usize;
     for &(name, rva, entry, hook_fn, orig) in hooks {
+        // [fork change] VISE mode: leave RVA_UNLOCK untouched; the VISE bridge runs the pumps.
+        if rva == RVA_UNLOCK && vise_compat::enabled() {
+            tracing::info!("intimacy[vise]: skipped hook {name} (+{rva:#x}) for VISE compatibility");
+            continue;
+        }
         match bbc_mods::host::detour(base + rva, entry, hook_fn, orig) {
             Ok(()) => placed += 1,
             Err(e) => tracing::warn!("intimacy: failed to hook {name} (+{rva:#x}): {e}"),

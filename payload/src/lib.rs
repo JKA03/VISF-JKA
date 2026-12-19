@@ -48,6 +48,13 @@ fn init_logging() {
     }
 }
 
+/// [fork change] Called once per VISE script tick by the `visf-vise-bridge.asi` VISE plugin.
+/// Does nothing unless VISE compatibility mode is on (see `mods/intimacy/src/vise_compat.rs`).
+#[unsafe(no_mangle)]
+pub extern "C" fn visf_vise_bridge_tick() {
+    let _ = std::panic::catch_unwind(intimacy::vise_bridge_tick);
+}
+
 /// Entry point called by `xinput1_4.dll` on the title main thread right before the title starts.
 #[unsafe(no_mangle)]
 pub extern "C" fn bbc_mod_init(base: usize, tls_index: u32) {
