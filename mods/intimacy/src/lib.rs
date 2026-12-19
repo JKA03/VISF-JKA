@@ -1575,6 +1575,43 @@ fn tick_frame() {
         // Hold pad_move_mod (RB by default) + Left Stick (XY), Right Stick / D-Pad (Z + Yaw),
         // or ResetPos (RB + L3) to snap back to default alignment.
         if escort::is_pole_dancing().is_some() || strip_club::is_lap_dancing() {
+            // [fork change] Keyboard positioning for pole / lap dances, reusing the scene Nudge binds
+            // (default Numpad 4/6/8/2 move, 7/9 down/up, / and * rotate 15 deg, 5 reset).
+            // Upstream only wired the controller path above for dances.
+            {
+                let nudge_dance = |d: Vec3, y: f32, r: bool| {
+                    escort::nudge_active_pole_dance(d, y, r) || strip_club::nudge_active_lap_dance(d, y, r)
+                };
+                let step = 0.05f32;
+                let mut n = Vec3::ZERO;
+                if kb_act_ex(keybinds::Action::NudgeLeft, &freeroam_kb_mods) { n.x -= step; }
+                if kb_act_ex(keybinds::Action::NudgeRight, &freeroam_kb_mods) { n.x += step; }
+                if kb_act_ex(keybinds::Action::NudgeForward, &freeroam_kb_mods) { n.y += step; }
+                if kb_act_ex(keybinds::Action::NudgeBack, &freeroam_kb_mods) { n.y -= step; }
+                if kb_act_ex(keybinds::Action::NudgeDown, &freeroam_kb_mods) { n.z -= step; }
+                if kb_act_ex(keybinds::Action::NudgeUp, &freeroam_kb_mods) { n.z += step; }
+                let mut rot = 0.0f32;
+                if kb_act_ex(keybinds::Action::NudgeRotLeft, &freeroam_kb_mods) { rot += 15.0f32.to_radians(); }
+                if kb_act_ex(keybinds::Action::NudgeRotRight, &freeroam_kb_mods) { rot -= 15.0f32.to_radians(); }
+                if kb_act_ex(keybinds::Action::NudgeReset, &freeroam_kb_mods) {
+                    if nudge_dance(Vec3::ZERO, 0.0, true) {
+                        undress::request_toast("POSITION", "Dance position reset", 2.0);
+                        tracing::info!("intimacy: dance nudge reset (keyboard)");
+                    }
+                } else if n != Vec3::ZERO || rot != 0.0 {
+                    let (cam_right, cam_fwd) = camera::horizontal_basis();
+                    let dxyz = cam_right
+                        .scale(n.x)
+                        .add(cam_fwd.scale(n.y))
+                        .add(Vec3::new(0.0, 0.0, n.z));
+                    if nudge_dance(dxyz, rot, false) {
+                        tracing::info!(
+                            "intimacy: dance nudge (keyboard) d=({:+.2}, {:+.2}, {:+.2}) yaw={:+.0}deg",
+                            dxyz.x, dxyz.y, dxyz.z, rot.to_degrees()
+                        );
+                    }
+                }
+            }
             let mv_mod = binds.move_mod_mask();
             if pad_act_ex(keybinds::PadAction::ResetPos, freeroam_mods) {
                 if escort::nudge_active_pole_dance(Vec3::ZERO, 0.0, true) {
